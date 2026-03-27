@@ -1,0 +1,49 @@
+{
+    "name": "zislogic/ebay-api-metadata",
+    "description": "eBay Sell Metadata API client for Laravel, powered by openapi-generator",
+    "type": "library",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../ebay-connector"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "zislogic/ebay-connector": "@dev",
+        "guzzlehttp/guzzle": "^7.0",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^10.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Api\\Metadata\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Api\\Metadata\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zislogic\\Ebay\\Api\\Metadata\\EbayMetadataServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "generate": "bash generate.sh"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
