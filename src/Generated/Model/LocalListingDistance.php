@@ -1,12 +1,14 @@
 <?php
+
 /**
  * LocalListingDistance
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,67 +30,72 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * LocalListingDistance Class Doc Comment
  *
  * @category Class
+ *
  * @description This type contains the kind of distance and radius of the selling area for Local Market Vehicle listings.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializable
+class LocalListingDistance implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'LocalListingDistance';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'distances' => 'int[]',
-        'distanceType' => 'string'
+        'distanceType' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'distances' => null,
-        'distanceType' => null
+        'distanceType' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'distances' => false,
-        'distanceType' => false
+        'distanceType' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -113,8 +120,6 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -124,7 +129,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -134,7 +139,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -143,9 +148,6 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -154,9 +156,6 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -171,7 +170,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $attributeMap = [
         'distances' => 'distances',
-        'distanceType' => 'distanceType'
+        'distanceType' => 'distanceType',
     ];
 
     /**
@@ -181,7 +180,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $setters = [
         'distances' => 'setDistances',
-        'distanceType' => 'setDistanceType'
+        'distanceType' => 'setDistanceType',
     ];
 
     /**
@@ -191,7 +190,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $getters = [
         'distances' => 'getDistances',
-        'distanceType' => 'getDistanceType'
+        'distanceType' => 'getDistanceType',
     ];
 
     /**
@@ -235,7 +234,6 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -246,8 +244,8 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -256,14 +254,12 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -296,7 +292,6 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets distances
      *
@@ -310,8 +305,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets distances
      *
-     * @param int[]|null $distances This array indicates the radius (in miles) of the selling area for Local Market Vehicle listings.
-     *
+     * @param  int[]|null  $distances  This array indicates the radius (in miles) of the selling area for Local Market Vehicle listings.
      * @return self
      */
     public function setDistances($distances)
@@ -337,8 +331,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets distanceType
      *
-     * @param string|null $distanceType This enumerated value indicates the type of local listing distances, such as non-subscription or regular, for items listed by sellers. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:DistanceType'>eBay API documentation</a>
-     *
+     * @param  string|null  $distanceType  This enumerated value indicates the type of local listing distances, such as non-subscription or regular, for items listed by sellers. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:DistanceType'>eBay API documentation</a>
      * @return self
      */
     public function setDistanceType($distanceType)
@@ -350,12 +343,11 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -365,8 +357,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -378,10 +369,8 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -395,9 +384,7 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -406,15 +393,16 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -440,5 +428,3 @@ class LocalListingDistance implements ModelInterface, ArrayAccess, \JsonSerializ
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

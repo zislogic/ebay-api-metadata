@@ -5,20 +5,25 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata;
 
 use GuzzleHttp\Client;
-use Zislogic\Ebay\Connector\Services\EbayHttpClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Api\CompatibilitiesApi;
 use Zislogic\Ebay\Api\Metadata\Generated\Api\CountryApi;
 use Zislogic\Ebay\Api\Metadata\Generated\Api\MarketplaceApi;
 use Zislogic\Ebay\Api\Metadata\Generated\Api\ShippingMarketplaceApi;
 use Zislogic\Ebay\Api\Metadata\Generated\Configuration;
+use Zislogic\Ebay\Connector\Services\EbayHttpClient;
 
 final class EbayMetadataClient
 {
     private readonly Configuration $configuration;
+
     private readonly Client $guzzleClient;
+
     private ?MarketplaceApi $marketplaceApi = null;
+
     private ?CountryApi $countryApi = null;
+
     private ?CompatibilitiesApi $compatibilitiesApi = null;
+
     private ?ShippingMarketplaceApi $shippingMarketplaceApi = null;
 
     public function __construct(
@@ -26,8 +31,8 @@ final class EbayMetadataClient
         string $apiBaseUrl,
         bool $verifySsl = true,
     ) {
-        $this->configuration = new Configuration();
-        $this->configuration->setHost($apiBaseUrl . '/sell/metadata/v1');
+        $this->configuration = new Configuration;
+        $this->configuration->setHost($apiBaseUrl.'/sell/metadata/v1');
         $this->guzzleClient = new Client([
             'verify' => $verifySsl,
         ]);

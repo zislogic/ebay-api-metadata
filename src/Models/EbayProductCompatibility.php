@@ -6,6 +6,7 @@ namespace Zislogic\Ebay\Api\Metadata\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -21,8 +22,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $submodel
  * @property array<int, array<string, mixed>>|null $note_details_json
  * @property array<string, mixed> $raw_response_json
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 final class EbayProductCompatibility extends Model
 {
@@ -56,7 +57,7 @@ final class EbayProductCompatibility extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForMarketplace(Builder $query, string $marketplace): Builder
@@ -65,7 +66,7 @@ final class EbayProductCompatibility extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForIdentifier(Builder $query, string $type, string $value): Builder
@@ -74,7 +75,7 @@ final class EbayProductCompatibility extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForMake(Builder $query, string $make): Builder

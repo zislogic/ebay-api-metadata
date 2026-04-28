@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ProductRequest
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,35 +30,38 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ProductRequest Class Doc Comment
  *
  * @category Class
+ *
  * @description This type defines the request fields for the &lt;b&gt;getProductCompatibilities&lt;/b&gt; method.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class ProductRequest implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ProductRequest';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'applicationPropertyFilters' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]',
         'dataset' => 'string[]',
@@ -64,16 +69,18 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\DisabledProductFilter',
         'paginationInput' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput',
         'productIdentifier' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ProductIdentifier',
-        'sortOrders' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]'
+        'sortOrders' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'applicationPropertyFilters' => null,
         'dataset' => null,
@@ -81,14 +88,14 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => null,
         'paginationInput' => null,
         'productIdentifier' => null,
-        'sortOrders' => null
+        'sortOrders' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'applicationPropertyFilters' => false,
         'dataset' => false,
@@ -96,14 +103,14 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => false,
         'paginationInput' => false,
         'productIdentifier' => false,
-        'sortOrders' => false
+        'sortOrders' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -128,8 +135,6 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -139,7 +144,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -149,7 +154,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -158,9 +163,6 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -169,9 +171,6 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -191,7 +190,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => 'disabledProductFilter',
         'paginationInput' => 'paginationInput',
         'productIdentifier' => 'productIdentifier',
-        'sortOrders' => 'sortOrders'
+        'sortOrders' => 'sortOrders',
     ];
 
     /**
@@ -206,7 +205,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => 'setDisabledProductFilter',
         'paginationInput' => 'setPaginationInput',
         'productIdentifier' => 'setProductIdentifier',
-        'sortOrders' => 'setSortOrders'
+        'sortOrders' => 'setSortOrders',
     ];
 
     /**
@@ -221,7 +220,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'disabledProductFilter' => 'getDisabledProductFilter',
         'paginationInput' => 'getPaginationInput',
         'productIdentifier' => 'getProductIdentifier',
-        'sortOrders' => 'getSortOrders'
+        'sortOrders' => 'getSortOrders',
     ];
 
     /**
@@ -265,7 +264,6 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -276,8 +274,8 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -291,14 +289,12 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -331,11 +327,10 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets applicationPropertyFilters
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null
+     * @return PropertyFilterInner[]|null
      */
     public function getApplicationPropertyFilters()
     {
@@ -345,8 +340,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets applicationPropertyFilters
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null $applicationPropertyFilters This array is used to filter the properties of an application, such as a vehicle's make or model, that will be returned in the response.<br><br>Application property filters are specified as name-value pairs. Only products compatible with these name-value pairs will be returned.
-     *
+     * @param  PropertyFilterInner[]|null  $applicationPropertyFilters  This array is used to filter the properties of an application, such as a vehicle's make or model, that will be returned in the response.<br><br>Application property filters are specified as name-value pairs. Only products compatible with these name-value pairs will be returned.
      * @return self
      */
     public function setApplicationPropertyFilters($applicationPropertyFilters)
@@ -372,8 +366,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dataset
      *
-     * @param string[]|null $dataset This array defines the type of properties that are returned for the catalog-enabled category.<br><br>For example, if you specify <code>Searchable</code>, the compatibility details will contain properties that can be used to search for products, such as make or model.<br><br><span class=\"tablenote\"><b>Note:</b> This field cannot be used alongside <b>dataPropertyName</b>. If both are used, an error will occur.</span><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul><br><b>Default:</b> <code>DisplayableSearchResults</code>
-     *
+     * @param  string[]|null  $dataset  This array defines the type of properties that are returned for the catalog-enabled category.<br><br>For example, if you specify <code>Searchable</code>, the compatibility details will contain properties that can be used to search for products, such as make or model.<br><br><span class=\"tablenote\"><b>Note:</b> This field cannot be used alongside <b>dataPropertyName</b>. If both are used, an error will occur.</span><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul><br><b>Default:</b> <code>DisplayableSearchResults</code>
      * @return self
      */
     public function setDataset($dataset)
@@ -399,8 +392,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets datasetPropertyName
      *
-     * @param string[]|null $datasetPropertyName This comma-delimted array can be used to define the specific property name(s) that will be returned in the response.<br><br>For example, if you specify <code>Engine</code>, the result set will only contain engines that are compatible with the input criteria.<br><br><span class=\"tablenote\"><b>Note:</b> This array cannot be used alongside <b>dataset</b>. If both are used, an error will occur.</span>
-     *
+     * @param  string[]|null  $datasetPropertyName  This comma-delimted array can be used to define the specific property name(s) that will be returned in the response.<br><br>For example, if you specify <code>Engine</code>, the result set will only contain engines that are compatible with the input criteria.<br><br><span class=\"tablenote\"><b>Note:</b> This array cannot be used alongside <b>dataset</b>. If both are used, an error will occur.</span>
      * @return self
      */
     public function setDatasetPropertyName($datasetPropertyName)
@@ -416,7 +408,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets disabledProductFilter
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\DisabledProductFilter|null
+     * @return DisabledProductFilter|null
      */
     public function getDisabledProductFilter()
     {
@@ -426,8 +418,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets disabledProductFilter
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\DisabledProductFilter|null $disabledProductFilter disabledProductFilter
-     *
+     * @param  DisabledProductFilter|null  $disabledProductFilter  disabledProductFilter
      * @return self
      */
     public function setDisabledProductFilter($disabledProductFilter)
@@ -443,7 +434,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets paginationInput
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput|null
+     * @return PaginationInput|null
      */
     public function getPaginationInput()
     {
@@ -453,8 +444,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets paginationInput
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput|null $paginationInput paginationInput
-     *
+     * @param  PaginationInput|null  $paginationInput  paginationInput
      * @return self
      */
     public function setPaginationInput($paginationInput)
@@ -470,7 +460,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets productIdentifier
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductIdentifier|null
+     * @return ProductIdentifier|null
      */
     public function getProductIdentifier()
     {
@@ -480,8 +470,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets productIdentifier
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductIdentifier|null $productIdentifier productIdentifier
-     *
+     * @param  ProductIdentifier|null  $productIdentifier  productIdentifier
      * @return self
      */
     public function setProductIdentifier($productIdentifier)
@@ -497,7 +486,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets sortOrders
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]|null
+     * @return SortOrderInner[]|null
      */
     public function getSortOrders()
     {
@@ -507,8 +496,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets sortOrders
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]|null $sortOrders This array controls the sort order of compatibility properties.
-     *
+     * @param  SortOrderInner[]|null  $sortOrders  This array controls the sort order of compatibility properties.
      * @return self
      */
     public function setSortOrders($sortOrders)
@@ -520,12 +508,11 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -535,8 +522,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -548,10 +534,8 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -565,9 +549,7 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -576,15 +558,16 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -610,5 +593,3 @@ class ProductRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

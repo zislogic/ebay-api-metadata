@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner;
 use Zislogic\Ebay\Api\Metadata\Models\EbayCompatibilityPropertyValue;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class CompatibilityMultiPropertyValuesCommand extends Command
 {
@@ -38,9 +39,9 @@ final class CompatibilityMultiPropertyValuesCommand extends Command
 
         $propertyNames = array_map('trim', explode(',', $propertiesStr));
 
-        $this->info("Fetching multi property values for [" . implode(', ', $propertyNames) . "] in category {$categoryId}...");
+        $this->info('Fetching multi property values for ['.implode(', ', $propertyNames)."] in category {$categoryId}...");
 
-        $request = new MultiCompatibilityPropertyValuesRequest();
+        $request = new MultiCompatibilityPropertyValuesRequest;
         $request->setCategoryId($categoryId);
         $request->setPropertyNames($propertyNames);
 
@@ -49,7 +50,7 @@ final class CompatibilityMultiPropertyValuesCommand extends Command
             /** @var array<string, string> $parsed */
             $parsed = json_decode($filterJson, true, 512, JSON_THROW_ON_ERROR);
             foreach ($parsed as $name => $value) {
-                $filter = new PropertyFilterInner();
+                $filter = new PropertyFilterInner;
                 $filter->setPropertyName($name);
                 $filter->setPropertyValue($value);
                 $filters[] = $filter;
@@ -64,7 +65,7 @@ final class CompatibilityMultiPropertyValuesCommand extends Command
 
         $request->setPropertyFilters($filters);
 
-        /** @var \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse $response */
+        /** @var MultiCompatibilityPropertyValuesResponse $response */
         $response = $this->callWithRetry(
             fn () => $client->compatibilities()->getMultiCompatibilityPropertyValues($marketplace, $request),
         );

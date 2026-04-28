@@ -1,12 +1,14 @@
 <?php
+
 /**
  * NegotiatedPricePolicy
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,75 +30,79 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * NegotiatedPricePolicy Class Doc Comment
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSerializable
+class NegotiatedPricePolicy implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'NegotiatedPricePolicy';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'bestOfferAutoAcceptEnabled' => 'bool',
         'bestOfferAutoDeclineEnabled' => 'bool',
         'bestOfferCounterEnabled' => 'bool',
         'categoryId' => 'string',
-        'categoryTreeId' => 'string'
+        'categoryTreeId' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'bestOfferAutoAcceptEnabled' => null,
         'bestOfferAutoDeclineEnabled' => null,
         'bestOfferCounterEnabled' => null,
         'categoryId' => null,
-        'categoryTreeId' => null
+        'categoryTreeId' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'bestOfferAutoAcceptEnabled' => false,
         'bestOfferAutoDeclineEnabled' => false,
         'bestOfferCounterEnabled' => false,
         'categoryId' => false,
-        'categoryTreeId' => false
+        'categoryTreeId' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -121,8 +127,6 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -132,7 +136,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -142,7 +146,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -151,9 +155,6 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -162,9 +163,6 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -182,7 +180,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         'bestOfferAutoDeclineEnabled' => 'bestOfferAutoDeclineEnabled',
         'bestOfferCounterEnabled' => 'bestOfferCounterEnabled',
         'categoryId' => 'categoryId',
-        'categoryTreeId' => 'categoryTreeId'
+        'categoryTreeId' => 'categoryTreeId',
     ];
 
     /**
@@ -195,7 +193,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         'bestOfferAutoDeclineEnabled' => 'setBestOfferAutoDeclineEnabled',
         'bestOfferCounterEnabled' => 'setBestOfferCounterEnabled',
         'categoryId' => 'setCategoryId',
-        'categoryTreeId' => 'setCategoryTreeId'
+        'categoryTreeId' => 'setCategoryTreeId',
     ];
 
     /**
@@ -208,7 +206,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         'bestOfferAutoDeclineEnabled' => 'getBestOfferAutoDeclineEnabled',
         'bestOfferCounterEnabled' => 'getBestOfferCounterEnabled',
         'categoryId' => 'getCategoryId',
-        'categoryTreeId' => 'getCategoryTreeId'
+        'categoryTreeId' => 'getCategoryTreeId',
     ];
 
     /**
@@ -252,7 +250,6 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -263,8 +260,8 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -276,14 +273,12 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -316,7 +311,6 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets bestOfferAutoAcceptEnabled
      *
@@ -330,8 +324,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets bestOfferAutoAcceptEnabled
      *
-     * @param bool|null $bestOfferAutoAcceptEnabled This flag denotes whether or not the category supports the setting of a price at which best offers are automatically accepted. If set to <code>true</code>, the category does support the setting of an automatic price for best-offers.
-     *
+     * @param  bool|null  $bestOfferAutoAcceptEnabled  This flag denotes whether or not the category supports the setting of a price at which best offers are automatically accepted. If set to <code>true</code>, the category does support the setting of an automatic price for best-offers.
      * @return self
      */
     public function setBestOfferAutoAcceptEnabled($bestOfferAutoAcceptEnabled)
@@ -357,8 +350,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets bestOfferAutoDeclineEnabled
      *
-     * @param bool|null $bestOfferAutoDeclineEnabled This flag denotes whether or not the category supports the setting of an auto-decline price for best offers. If set to <code>true</code>, the category does support the setting of an automatic-decline price for best-offers.
-     *
+     * @param  bool|null  $bestOfferAutoDeclineEnabled  This flag denotes whether or not the category supports the setting of an auto-decline price for best offers. If set to <code>true</code>, the category does support the setting of an automatic-decline price for best-offers.
      * @return self
      */
     public function setBestOfferAutoDeclineEnabled($bestOfferAutoDeclineEnabled)
@@ -384,8 +376,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets bestOfferCounterEnabled
      *
-     * @param bool|null $bestOfferCounterEnabled This flag denotes whether or not the category supports the setting for an automatic counter-offer on best offers. If set to <code>true</code>, the category does support the setting of an automatic counter-offer price for best-offers.
-     *
+     * @param  bool|null  $bestOfferCounterEnabled  This flag denotes whether or not the category supports the setting for an automatic counter-offer on best offers. If set to <code>true</code>, the category does support the setting of an automatic counter-offer price for best-offers.
      * @return self
      */
     public function setBestOfferCounterEnabled($bestOfferCounterEnabled)
@@ -411,8 +402,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The category ID to which the negotiated-price policies apply.
-     *
+     * @param  string|null  $categoryId  The category ID to which the negotiated-price policies apply.
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -438,8 +428,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets categoryTreeId
      *
-     * @param string|null $categoryTreeId A value that indicates the root node of the category tree used for the response set. Each marketplace is based on a category tree whose root node is indicated by this unique category ID value. All category policy information returned by this call pertains to the categories included below this root node of the tree.    <br><br>A <i>category tree</i> is a hierarchical framework of eBay categories that begins at the root node of the tree and extends to include all the child nodes in the tree. Each child node in the tree is an eBay category that is represented by a unique <b>categoryId</b> value. Within a category tree, the root node has no parent node and <i>leaf nodes</i> are nodes that have no child nodes.
-     *
+     * @param  string|null  $categoryTreeId  A value that indicates the root node of the category tree used for the response set. Each marketplace is based on a category tree whose root node is indicated by this unique category ID value. All category policy information returned by this call pertains to the categories included below this root node of the tree.    <br><br>A <i>category tree</i> is a hierarchical framework of eBay categories that begins at the root node of the tree and extends to include all the child nodes in the tree. Each child node in the tree is an eBay category that is represented by a unique <b>categoryId</b> value. Within a category tree, the root node has no parent node and <i>leaf nodes</i> are nodes that have no child nodes.
      * @return self
      */
     public function setCategoryTreeId($categoryTreeId)
@@ -451,12 +440,11 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -466,8 +454,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -479,10 +466,8 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -496,9 +481,7 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -507,15 +490,16 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -541,5 +525,3 @@ class NegotiatedPricePolicy implements ModelInterface, ArrayAccess, \JsonSeriali
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ShippingExcludeLocation
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,70 +30,75 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ShippingExcludeLocation Class Doc Comment
  *
  * @category Class
+ *
  * @description This type provides applicable locations or region codes to be excluded set by the seller.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSerializable
+class ShippingExcludeLocation implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ShippingExcludeLocation';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'description' => 'string',
         'location' => 'string',
-        'region' => 'string'
+        'region' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'description' => null,
         'location' => null,
-        'region' => null
+        'region' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'description' => false,
         'location' => false,
-        'region' => false
+        'region' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -116,8 +123,6 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -127,7 +132,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -137,7 +142,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -146,9 +151,6 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -157,9 +159,6 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -175,7 +174,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'description' => 'description',
         'location' => 'location',
-        'region' => 'region'
+        'region' => 'region',
     ];
 
     /**
@@ -186,7 +185,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'description' => 'setDescription',
         'location' => 'setLocation',
-        'region' => 'setRegion'
+        'region' => 'setRegion',
     ];
 
     /**
@@ -197,7 +196,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'description' => 'getDescription',
         'location' => 'getLocation',
-        'region' => 'getRegion'
+        'region' => 'getRegion',
     ];
 
     /**
@@ -241,7 +240,6 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -252,8 +250,8 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -263,14 +261,12 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -303,7 +299,6 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets description
      *
@@ -317,8 +312,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets description
      *
-     * @param string|null $description The localized location name.
-     *
+     * @param  string|null  $description  The localized location name.
      * @return self
      */
     public function setDescription($description)
@@ -344,8 +338,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets location
      *
-     * @param string|null $location The location or region to be excluded. Countries are returned through <a href=\"https://www.iso.org/iso-3166-country-codes.html\" target=\"_blank\">ISO 3166 codes</a>. This field may also include continents and other larger geographical regions (for example, the Middle East, Southeast Asia), as well as domestic/special locations (like APO/FPO, PO Box, Alaska/Hawaii). The values returned in this field are used in fulfillment business policies (such as in <a href=\"/api-docs/sell/account/resources/fulfillment_policy/methods/createFulfillmentPolicy#request.shippingOptions.shippingServices.shipToLocations.regionExcluded.regionName\" target=\"_blank\">regionName</a>) or through the <a href=\"/Devzone/XML/docs/Reference/eBay/AddItem.html#Request.Item.ShippingDetails.ExcludeShipToLocation\" target=\"_blank\">ExcludeShipToLocation</a> field in an <b>AddItem</b> call.
-     *
+     * @param  string|null  $location  The location or region to be excluded. Countries are returned through <a href=\"https://www.iso.org/iso-3166-country-codes.html\" target=\"_blank\">ISO 3166 codes</a>. This field may also include continents and other larger geographical regions (for example, the Middle East, Southeast Asia), as well as domestic/special locations (like APO/FPO, PO Box, Alaska/Hawaii). The values returned in this field are used in fulfillment business policies (such as in <a href=\"/api-docs/sell/account/resources/fulfillment_policy/methods/createFulfillmentPolicy#request.shippingOptions.shippingServices.shipToLocations.regionExcluded.regionName\" target=\"_blank\">regionName</a>) or through the <a href=\"/Devzone/XML/docs/Reference/eBay/AddItem.html#Request.Item.ShippingDetails.ExcludeShipToLocation\" target=\"_blank\">ExcludeShipToLocation</a> field in an <b>AddItem</b> call.
      * @return self
      */
     public function setLocation($location)
@@ -371,8 +364,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets region
      *
-     * @param string|null $region The region of the excluded shipping area specified, such as:<br><ul><li><code>Africa</code> </li> <li><code>Americas</code> </li> <li><code>Asia</code> </li>  <li><code>Central America and Caribbean</code> </li> <li><code>Europe</code> </li> <li><code>Middle East</code> </li> <li><code>North America</code> </li> <li><code>Oceania</code> </li>  <li><code>South America</code> </li> <li><code>Southeast Asia</code> </li></ul>
-     *
+     * @param  string|null  $region  The region of the excluded shipping area specified, such as:<br><ul><li><code>Africa</code> </li> <li><code>Americas</code> </li> <li><code>Asia</code> </li>  <li><code>Central America and Caribbean</code> </li> <li><code>Europe</code> </li> <li><code>Middle East</code> </li> <li><code>North America</code> </li> <li><code>Oceania</code> </li>  <li><code>South America</code> </li> <li><code>Southeast Asia</code> </li></ul>
      * @return self
      */
     public function setRegion($region)
@@ -384,12 +376,11 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -399,8 +390,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -412,10 +402,8 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -429,9 +417,7 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -440,15 +426,16 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -474,5 +461,3 @@ class ShippingExcludeLocation implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

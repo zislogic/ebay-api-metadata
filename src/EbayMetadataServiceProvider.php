@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata;
 
 use Illuminate\Support\ServiceProvider;
-use Zislogic\Ebay\Connector\Services\EbayHttpClient;
 use Zislogic\Ebay\Api\Metadata\Commands\CompatibilityBySpecificationCommand;
 use Zislogic\Ebay\Api\Metadata\Commands\CompatibilityMultiPropertyValuesCommand;
 use Zislogic\Ebay\Api\Metadata\Commands\CompatibilityProductCommand;
 use Zislogic\Ebay\Api\Metadata\Commands\CompatibilityPropertyNamesCommand;
 use Zislogic\Ebay\Api\Metadata\Commands\CompatibilityPropertyValuesCommand;
 use Zislogic\Ebay\Api\Metadata\Commands\SyncMetadataCommand;
+use Zislogic\Ebay\Connector\Services\EbayHttpClient;
 
 final class EbayMetadataServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/ebay-metadata.php', 'ebay-metadata');
+        $this->mergeConfigFrom(__DIR__.'/../config/ebay-metadata.php', 'ebay-metadata');
 
         $this->app->singleton(EbayMetadataClient::class, function ($app): EbayMetadataClient {
             /** @var EbayHttpClient $httpClient */
@@ -37,14 +37,14 @@ final class EbayMetadataServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishes([
-            __DIR__ . '/../config/ebay-metadata.php' => config_path('ebay-metadata.php'),
+            __DIR__.'/../config/ebay-metadata.php' => config_path('ebay-metadata.php'),
         ], 'ebay-metadata-config');
 
         $this->publishes([
-            __DIR__ . '/../database/migrations' => database_path('migrations'),
+            __DIR__.'/../database/migrations' => database_path('migrations'),
         ], 'ebay-metadata-migrations');
 
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         if ($this->app->runningInConsole()) {
             $this->commands([

@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ListingStructurePolicyResponse
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,66 +30,70 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ListingStructurePolicyResponse Class Doc Comment
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListingStructurePolicyResponse implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ListingStructurePolicyResponse';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'listingStructurePolicies' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ListingStructurePolicy[]',
-        'warnings' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\Error[]'
+        'warnings' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\Error[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'listingStructurePolicies' => null,
-        'warnings' => null
+        'warnings' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'listingStructurePolicies' => false,
-        'warnings' => false
+        'warnings' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -112,8 +118,6 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -123,7 +127,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -133,7 +137,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -142,9 +146,6 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -153,9 +154,6 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -170,7 +168,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $attributeMap = [
         'listingStructurePolicies' => 'listingStructurePolicies',
-        'warnings' => 'warnings'
+        'warnings' => 'warnings',
     ];
 
     /**
@@ -180,7 +178,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $setters = [
         'listingStructurePolicies' => 'setListingStructurePolicies',
-        'warnings' => 'setWarnings'
+        'warnings' => 'setWarnings',
     ];
 
     /**
@@ -190,7 +188,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $getters = [
         'listingStructurePolicies' => 'getListingStructurePolicies',
-        'warnings' => 'getWarnings'
+        'warnings' => 'getWarnings',
     ];
 
     /**
@@ -234,7 +232,6 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -245,8 +242,8 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -255,14 +252,12 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -295,11 +290,10 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets listingStructurePolicies
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ListingStructurePolicy[]|null
+     * @return ListingStructurePolicy[]|null
      */
     public function getListingStructurePolicies()
     {
@@ -309,8 +303,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets listingStructurePolicies
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ListingStructurePolicy[]|null $listingStructurePolicies Returns a list of category IDs plus a flag indicating whether or not each listed category supports item variations.
-     *
+     * @param  ListingStructurePolicy[]|null  $listingStructurePolicies  Returns a list of category IDs plus a flag indicating whether or not each listed category supports item variations.
      * @return self
      */
     public function setListingStructurePolicies($listingStructurePolicies)
@@ -326,7 +319,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets warnings
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\Error[]|null
+     * @return Error[]|null
      */
     public function getWarnings()
     {
@@ -336,8 +329,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets warnings
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\Error[]|null $warnings A list of the warnings that were generated as a result of the request. This field is not returned if no warnings were generated by the request.
-     *
+     * @param  Error[]|null  $warnings  A list of the warnings that were generated as a result of the request. This field is not returned if no warnings were generated by the request.
      * @return self
      */
     public function setWarnings($warnings)
@@ -349,12 +341,11 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -364,8 +355,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -377,10 +367,8 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -394,9 +382,7 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -405,15 +391,16 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -439,5 +426,3 @@ class ListingStructurePolicyResponse implements ModelInterface, ArrayAccess, \Js
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

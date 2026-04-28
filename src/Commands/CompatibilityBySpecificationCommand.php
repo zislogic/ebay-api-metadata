@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse;
 use Zislogic\Ebay\Api\Metadata\Models\EbayCompatibilityBySpecification;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class CompatibilityBySpecificationCommand extends Command
 {
@@ -55,7 +56,7 @@ final class CompatibilityBySpecificationCommand extends Command
             /** @var array<string, string> $specsData */
             $specsData = json_decode($specsJson, true, 512, JSON_THROW_ON_ERROR);
             foreach ($specsData as $name => $value) {
-                $filter = new PropertyFilterInner();
+                $filter = new PropertyFilterInner;
                 $filter->setPropertyName($name);
                 $filter->setPropertyValue($value);
                 $specifications[] = $filter;
@@ -67,11 +68,15 @@ final class CompatibilityBySpecificationCommand extends Command
         $filterData = json_decode($filterJson, true, 512, JSON_THROW_ON_ERROR);
         $compatFilters = [];
         foreach ($filterData as $name => $value) {
-            $filter = new PropertyFilterInner();
+            $filter = new PropertyFilterInner;
             $filter->setPropertyName($name);
             $filter->setPropertyValue($value);
             $compatFilters[] = $filter;
         }
+
+        EbayCompatibilityBySpecification::where('marketplace', $marketplace)
+            ->where('category_id', $categoryId)
+            ->delete();
 
         $limit = 20;
         $offset = 0;
@@ -79,7 +84,7 @@ final class CompatibilityBySpecificationCommand extends Command
         $apiTotal = null;
 
         do {
-            $request = new SpecificationRequest();
+            $request = new SpecificationRequest;
             $request->setCategoryId($categoryId);
             $request->setSpecifications($specifications);
             $request->setCompatibilityPropertyFilters($compatFilters);
@@ -90,12 +95,12 @@ final class CompatibilityBySpecificationCommand extends Command
                 );
             }
 
-            $pagination = new PaginationInput();
+            $pagination = new PaginationInput;
             $pagination->setLimit($limit);
             $pagination->setOffset($offset);
             $request->setPaginationInput($pagination);
 
-            /** @var \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse $response */
+            /** @var SpecificationResponse $response */
             $response = $this->callWithRetry(
                 fn () => $client->compatibilities()->getCompatibilitiesBySpecification($marketplace, $request),
             );

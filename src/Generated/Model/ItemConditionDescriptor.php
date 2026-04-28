@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ItemConditionDescriptor
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,76 +30,81 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ItemConditionDescriptor Class Doc Comment
  *
  * @category Class
+ *
  * @description This type is used to display the possible condition descriptors and condition values applicable for a specified category. It also returns usage requirements, maximum length, cardinality, and help text.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSerializable
+class ItemConditionDescriptor implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ItemConditionDescriptor';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'conditionDescriptorConstraint' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorConstraint',
         'conditionDescriptorHelpText' => 'string',
         'conditionDescriptorId' => 'string',
         'conditionDescriptorName' => 'string',
-        'conditionDescriptorValues' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorValue[]'
+        'conditionDescriptorValues' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorValue[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'conditionDescriptorConstraint' => null,
         'conditionDescriptorHelpText' => null,
         'conditionDescriptorId' => null,
         'conditionDescriptorName' => null,
-        'conditionDescriptorValues' => null
+        'conditionDescriptorValues' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'conditionDescriptorConstraint' => false,
         'conditionDescriptorHelpText' => false,
         'conditionDescriptorId' => false,
         'conditionDescriptorName' => false,
-        'conditionDescriptorValues' => false
+        'conditionDescriptorValues' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -122,8 +129,6 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -133,7 +138,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -143,7 +148,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -152,9 +157,6 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -163,9 +165,6 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -183,7 +182,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         'conditionDescriptorHelpText' => 'conditionDescriptorHelpText',
         'conditionDescriptorId' => 'conditionDescriptorId',
         'conditionDescriptorName' => 'conditionDescriptorName',
-        'conditionDescriptorValues' => 'conditionDescriptorValues'
+        'conditionDescriptorValues' => 'conditionDescriptorValues',
     ];
 
     /**
@@ -196,7 +195,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         'conditionDescriptorHelpText' => 'setConditionDescriptorHelpText',
         'conditionDescriptorId' => 'setConditionDescriptorId',
         'conditionDescriptorName' => 'setConditionDescriptorName',
-        'conditionDescriptorValues' => 'setConditionDescriptorValues'
+        'conditionDescriptorValues' => 'setConditionDescriptorValues',
     ];
 
     /**
@@ -209,7 +208,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         'conditionDescriptorHelpText' => 'getConditionDescriptorHelpText',
         'conditionDescriptorId' => 'getConditionDescriptorId',
         'conditionDescriptorName' => 'getConditionDescriptorName',
-        'conditionDescriptorValues' => 'getConditionDescriptorValues'
+        'conditionDescriptorValues' => 'getConditionDescriptorValues',
     ];
 
     /**
@@ -253,7 +252,6 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -264,8 +262,8 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -277,14 +275,12 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -317,11 +313,10 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets conditionDescriptorConstraint
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorConstraint|null
+     * @return ItemConditionDescriptorConstraint|null
      */
     public function getConditionDescriptorConstraint()
     {
@@ -331,8 +326,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conditionDescriptorConstraint
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorConstraint|null $conditionDescriptorConstraint conditionDescriptorConstraint
-     *
+     * @param  ItemConditionDescriptorConstraint|null  $conditionDescriptorConstraint  conditionDescriptorConstraint
      * @return self
      */
     public function setConditionDescriptorConstraint($conditionDescriptorConstraint)
@@ -358,8 +352,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conditionDescriptorHelpText
      *
-     * @param string|null $conditionDescriptorHelpText A description of the condition descriptor that directs a user to its condition descriptor values.<br><br> For example, the help text for <code>Card Condition</code> is <code>Select ungraded condition</code>.
-     *
+     * @param  string|null  $conditionDescriptorHelpText  A description of the condition descriptor that directs a user to its condition descriptor values.<br><br> For example, the help text for <code>Card Condition</code> is <code>Select ungraded condition</code>.
      * @return self
      */
     public function setConditionDescriptorHelpText($conditionDescriptorHelpText)
@@ -385,8 +378,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conditionDescriptorId
      *
-     * @param string|null $conditionDescriptorId The unique identification number of a condition descriptor associated with with a <b>conditionDescriptorName</b>. <br><br>For example, <code>40001</code> is the ID for <code>Card Condition</code>.<br><br>These IDs are used in the addItem family of calls of the <b>Trading API</b> to provide condition descriptor names for the item. These IDs are used by the inventoryItem family of calls of the <b>Inventory API</b> to provide condition descriptor names for the item.
-     *
+     * @param  string|null  $conditionDescriptorId  The unique identification number of a condition descriptor associated with with a <b>conditionDescriptorName</b>. <br><br>For example, <code>40001</code> is the ID for <code>Card Condition</code>.<br><br>These IDs are used in the addItem family of calls of the <b>Trading API</b> to provide condition descriptor names for the item. These IDs are used by the inventoryItem family of calls of the <b>Inventory API</b> to provide condition descriptor names for the item.
      * @return self
      */
     public function setConditionDescriptorId($conditionDescriptorId)
@@ -412,8 +404,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conditionDescriptorName
      *
-     * @param string|null $conditionDescriptorName The human-readable label for the condition descriptor associated with the <b>conditionDescriptorID</b>. <br><br>For example, <code>Card Condition</code> is the condition descriptor name for ID <code>40001</code>
-     *
+     * @param  string|null  $conditionDescriptorName  The human-readable label for the condition descriptor associated with the <b>conditionDescriptorID</b>. <br><br>For example, <code>Card Condition</code> is the condition descriptor name for ID <code>40001</code>
      * @return self
      */
     public function setConditionDescriptorName($conditionDescriptorName)
@@ -429,7 +420,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets conditionDescriptorValues
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorValue[]|null
+     * @return ItemConditionDescriptorValue[]|null
      */
     public function getConditionDescriptorValues()
     {
@@ -439,8 +430,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conditionDescriptorValues
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemConditionDescriptorValue[]|null $conditionDescriptorValues This array shows the possible values that map to the corresponding <b>conditionDescriptorName</b> values. Constraint information and help text are also shown for each value. <br><br>For example, The ID <code>40001</code> is ID for the condition descriptor <code>card condition</code>. The ID <code>400012</code> is the ID for the <code>Very Good</code> card condition value.
-     *
+     * @param  ItemConditionDescriptorValue[]|null  $conditionDescriptorValues  This array shows the possible values that map to the corresponding <b>conditionDescriptorName</b> values. Constraint information and help text are also shown for each value. <br><br>For example, The ID <code>40001</code> is ID for the condition descriptor <code>card condition</code>. The ID <code>400012</code> is the ID for the <code>Very Good</code> card condition value.
      * @return self
      */
     public function setConditionDescriptorValues($conditionDescriptorValues)
@@ -452,12 +442,11 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -467,8 +456,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -480,10 +468,8 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -497,9 +483,7 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -508,15 +492,16 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -542,5 +527,3 @@ class ItemConditionDescriptor implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

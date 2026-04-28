@@ -1,12 +1,14 @@
 <?php
+
 /**
  * SpecificationRequest
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,35 +30,38 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * SpecificationRequest Class Doc Comment
  *
  * @category Class
+ *
  * @description This type provides the properties and specifications to use to search for compatibilities.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class SpecificationRequest implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'SpecificationRequest';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'categoryId' => 'string',
         'compatibilityPropertyFilters' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]',
@@ -65,16 +70,18 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => 'bool',
         'paginationInput' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput',
         'sortOrders' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]',
-        'specifications' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]'
+        'specifications' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'categoryId' => null,
         'compatibilityPropertyFilters' => null,
@@ -83,14 +90,14 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => null,
         'paginationInput' => null,
         'sortOrders' => null,
-        'specifications' => null
+        'specifications' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'categoryId' => false,
         'compatibilityPropertyFilters' => false,
@@ -99,14 +106,14 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => false,
         'paginationInput' => false,
         'sortOrders' => false,
-        'specifications' => false
+        'specifications' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -131,8 +138,6 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -142,7 +147,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -152,7 +157,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -161,9 +166,6 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -172,9 +174,6 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -195,7 +194,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => 'exactMatch',
         'paginationInput' => 'paginationInput',
         'sortOrders' => 'sortOrders',
-        'specifications' => 'specifications'
+        'specifications' => 'specifications',
     ];
 
     /**
@@ -211,7 +210,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => 'setExactMatch',
         'paginationInput' => 'setPaginationInput',
         'sortOrders' => 'setSortOrders',
-        'specifications' => 'setSpecifications'
+        'specifications' => 'setSpecifications',
     ];
 
     /**
@@ -227,7 +226,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'exactMatch' => 'getExactMatch',
         'paginationInput' => 'getPaginationInput',
         'sortOrders' => 'getSortOrders',
-        'specifications' => 'getSpecifications'
+        'specifications' => 'getSpecifications',
     ];
 
     /**
@@ -271,7 +270,6 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -282,8 +280,8 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -298,14 +296,12 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -338,7 +334,6 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets categoryId
      *
@@ -352,8 +347,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The unique identifier of the eBay leaf category for which compatibility details are being retrieved. This category must be a valid eBay category on the specified eBay marketplace, and the category must support parts compatibility for cars, trucks, or motorcycles.<br><br>Use the <a href=\"/api-docs/sell/metadata/resources/marketplace/methods/getAutomotivePartsCompatibilityPolicies\" target=\"_blank \">getAutomotivePartsCompatibilityPolicies</a> method to retrieve a list of categories that support parts compatibility by specification. For the categories in the response that support compatibility by specification, you’ll see <code>SPECIFICATIONS</code> as the value for the <b>compatibilityBasedOn</b> field
-     *
+     * @param  string|null  $categoryId  The unique identifier of the eBay leaf category for which compatibility details are being retrieved. This category must be a valid eBay category on the specified eBay marketplace, and the category must support parts compatibility for cars, trucks, or motorcycles.<br><br>Use the <a href=\"/api-docs/sell/metadata/resources/marketplace/methods/getAutomotivePartsCompatibilityPolicies\" target=\"_blank \">getAutomotivePartsCompatibilityPolicies</a> method to retrieve a list of categories that support parts compatibility by specification. For the categories in the response that support compatibility by specification, you’ll see <code>SPECIFICATIONS</code> as the value for the <b>compatibilityBasedOn</b> field
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -369,7 +363,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets compatibilityPropertyFilters
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null
+     * @return PropertyFilterInner[]|null
      */
     public function getCompatibilityPropertyFilters()
     {
@@ -379,8 +373,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets compatibilityPropertyFilters
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null $compatibilityPropertyFilters This comma-delimited array can be used to restrict the number of compatible application name-value pairs returned in the response by specifying the properties that the seller wishes to be included in the response.<br><br>Only compatible applications with the specified properties will be returned. Properties that can be specified here include make, model, year, and trim.
-     *
+     * @param  PropertyFilterInner[]|null  $compatibilityPropertyFilters  This comma-delimited array can be used to restrict the number of compatible application name-value pairs returned in the response by specifying the properties that the seller wishes to be included in the response.<br><br>Only compatible applications with the specified properties will be returned. Properties that can be specified here include make, model, year, and trim.
      * @return self
      */
     public function setCompatibilityPropertyFilters($compatibilityPropertyFilters)
@@ -406,8 +399,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets dataset
      *
-     * @param string|null $dataset This field can be used to define the type of properties that will be returned in the response.<br><br> For example, if you specify <code>Searchable</code>, the compatibility details will contain properties that can be used to search for products, such as make or model.<br><br><span class=\"tablenote\"><b>Note:</b> This field cannot be used alongside <b>dataPropertyName</b>. If both are used, an error will occur.</span><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul><b>Default value:</b> <code>DisplayableSearchResults</code>
-     *
+     * @param  string|null  $dataset  This field can be used to define the type of properties that will be returned in the response.<br><br> For example, if you specify <code>Searchable</code>, the compatibility details will contain properties that can be used to search for products, such as make or model.<br><br><span class=\"tablenote\"><b>Note:</b> This field cannot be used alongside <b>dataPropertyName</b>. If both are used, an error will occur.</span><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul><b>Default value:</b> <code>DisplayableSearchResults</code>
      * @return self
      */
     public function setDataset($dataset)
@@ -433,8 +425,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets datasetPropertyName
      *
-     * @param string[]|null $datasetPropertyName This comma-delimited array can be used to define the specific property name(s) that will be returned in the response.<br><br>For example, if you specify <code>Engine</code>, the result set will only contain engines that are compatible with the input criteria.<br><br><span class=\"tablenote\"><b>Note:</b> This array cannot be used alongside <b>dataset</b>. If both are used, an error will occur.</span>
-     *
+     * @param  string[]|null  $datasetPropertyName  This comma-delimited array can be used to define the specific property name(s) that will be returned in the response.<br><br>For example, if you specify <code>Engine</code>, the result set will only contain engines that are compatible with the input criteria.<br><br><span class=\"tablenote\"><b>Note:</b> This array cannot be used alongside <b>dataset</b>. If both are used, an error will occur.</span>
      * @return self
      */
     public function setDatasetPropertyName($datasetPropertyName)
@@ -460,8 +451,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets exactMatch
      *
-     * @param bool|null $exactMatch This boolean can be used to specify that the compatibilities returned in the response are to be defined by an exact match on the input value of specification properties.<br><br>By default, an expanded compatibility match is done when it applies, such as for Load Index, where a compatible vehicle is one that has a load index requirement that is less than or equal to the input. By specifying this field as <code>true</code>, only exact matches are returned.
-     *
+     * @param  bool|null  $exactMatch  This boolean can be used to specify that the compatibilities returned in the response are to be defined by an exact match on the input value of specification properties.<br><br>By default, an expanded compatibility match is done when it applies, such as for Load Index, where a compatible vehicle is one that has a load index requirement that is less than or equal to the input. By specifying this field as <code>true</code>, only exact matches are returned.
      * @return self
      */
     public function setExactMatch($exactMatch)
@@ -477,7 +467,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets paginationInput
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput|null
+     * @return PaginationInput|null
      */
     public function getPaginationInput()
     {
@@ -487,8 +477,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets paginationInput
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput|null $paginationInput paginationInput
-     *
+     * @param  PaginationInput|null  $paginationInput  paginationInput
      * @return self
      */
     public function setPaginationInput($paginationInput)
@@ -504,7 +493,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets sortOrders
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]|null
+     * @return SortOrderInner[]|null
      */
     public function getSortOrders()
     {
@@ -514,8 +503,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets sortOrders
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\SortOrderInner[]|null $sortOrders This array specifies the sorting order of the compatibility properties. Any of the searchable properties can be used to specify search order. Up to 5 levels of sort order may be specified.<br><br><span class=\"tablenote\"><b>Note:</b> If no sort order is specified through this field, the default sort order of <b>popularity descending</b> is applied.</span>
-     *
+     * @param  SortOrderInner[]|null  $sortOrders  This array specifies the sorting order of the compatibility properties. Any of the searchable properties can be used to specify search order. Up to 5 levels of sort order may be specified.<br><br><span class=\"tablenote\"><b>Note:</b> If no sort order is specified through this field, the default sort order of <b>popularity descending</b> is applied.</span>
      * @return self
      */
     public function setSortOrders($sortOrders)
@@ -531,7 +519,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets specifications
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null
+     * @return PropertyFilterInner[]|null
      */
     public function getSpecifications()
     {
@@ -541,8 +529,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets specifications
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null $specifications This array defines the specifications of the part, in the form of name-value pairs, for which compatible applications will be retrieved.
-     *
+     * @param  PropertyFilterInner[]|null  $specifications  This array defines the specifications of the part, in the form of name-value pairs, for which compatible applications will be retrieved.
      * @return self
      */
     public function setSpecifications($specifications)
@@ -554,12 +541,11 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -569,8 +555,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -582,10 +567,8 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -599,9 +582,7 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -610,15 +591,16 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -644,5 +626,3 @@ class SpecificationRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

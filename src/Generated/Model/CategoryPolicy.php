@@ -1,12 +1,14 @@
 <?php
+
 /**
  * CategoryPolicy
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,35 +30,38 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * CategoryPolicy Class Doc Comment
  *
  * @category Class
+ *
  * @description This type contains applicable policy metadata for the leaf categories returned for the marketplace.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
+class CategoryPolicy implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CategoryPolicy';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'autoPayEnabled' => 'bool',
         'b2bVatEnabled' => 'bool',
@@ -75,16 +80,18 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => 'bool',
         'upcSupport' => 'string',
         'valueCategory' => 'bool',
-        'virtual' => 'bool'
+        'virtual' => 'bool',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'autoPayEnabled' => null,
         'b2bVatEnabled' => null,
@@ -103,14 +110,14 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => null,
         'upcSupport' => null,
         'valueCategory' => null,
-        'virtual' => null
+        'virtual' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'autoPayEnabled' => false,
         'b2bVatEnabled' => false,
@@ -129,14 +136,14 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => false,
         'upcSupport' => false,
         'valueCategory' => false,
-        'virtual' => false
+        'virtual' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -161,8 +168,6 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -172,7 +177,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -182,7 +187,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -191,9 +196,6 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -202,9 +204,6 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -235,7 +234,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => 'reservePriceAllowed',
         'upcSupport' => 'upcSupport',
         'valueCategory' => 'valueCategory',
-        'virtual' => 'virtual'
+        'virtual' => 'virtual',
     ];
 
     /**
@@ -261,7 +260,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => 'setReservePriceAllowed',
         'upcSupport' => 'setUpcSupport',
         'valueCategory' => 'setValueCategory',
-        'virtual' => 'setVirtual'
+        'virtual' => 'setVirtual',
     ];
 
     /**
@@ -287,7 +286,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         'reservePriceAllowed' => 'getReservePriceAllowed',
         'upcSupport' => 'getUpcSupport',
         'valueCategory' => 'getValueCategory',
-        'virtual' => 'getVirtual'
+        'virtual' => 'getVirtual',
     ];
 
     /**
@@ -331,7 +330,6 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -342,8 +340,8 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -368,14 +366,12 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -408,7 +404,6 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets autoPayEnabled
      *
@@ -422,8 +417,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets autoPayEnabled
      *
-     * @param bool|null $autoPayEnabled If this field is returned as <code>true</code>, the corresponding category supports immediate payment for listings. The immediate payment feature is applicable to fixed-price listings, to auction listings with the 'Buy It Now' option enabled, and for a motor vehicle listing that requires an initial deposit. If the immediate payment feature is enabled for a listing, the buyer must pay immediately after clicking the 'Buy it Now' button. <p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $autoPayEnabled  If this field is returned as <code>true</code>, the corresponding category supports immediate payment for listings. The immediate payment feature is applicable to fixed-price listings, to auction listings with the 'Buy It Now' option enabled, and for a motor vehicle listing that requires an initial deposit. If the immediate payment feature is enabled for a listing, the buyer must pay immediately after clicking the 'Buy it Now' button. <p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setAutoPayEnabled($autoPayEnabled)
@@ -449,8 +443,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets b2bVatEnabled
      *
-     * @param bool|null $b2bVatEnabled If this field is returned as <code>true</code>, the corresponding category supports business-to-business (B2B) VAT listings. If this field is not present, the category does not have B2B VAT listings. This feature is applicable to the eBay Germany (DE), Austria (AT), and Switzerland (CH) sites only.<p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $b2bVatEnabled  If this field is returned as <code>true</code>, the corresponding category supports business-to-business (B2B) VAT listings. If this field is not present, the category does not have B2B VAT listings. This feature is applicable to the eBay Germany (DE), Austria (AT), and Switzerland (CH) sites only.<p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setB2bVatEnabled($b2bVatEnabled)
@@ -476,8 +469,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The unique identifier of the eBay leaf category for which metadata is being returned.
-     *
+     * @param  string|null  $categoryId  The unique identifier of the eBay leaf category for which metadata is being returned.
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -503,8 +495,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets categoryTreeId
      *
-     * @param string|null $categoryTreeId The unique identifier of the category tree.
-     *
+     * @param  string|null  $categoryTreeId  The unique identifier of the category tree.
      * @return self
      */
     public function setCategoryTreeId($categoryTreeId)
@@ -530,8 +521,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets eanSupport
      *
-     * @param string|null $eanSupport This enumerated value indicates whether or not European Article Numbers (EANs) are supported/required when listing products in the category. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $eanSupport  This enumerated value indicates whether or not European Article Numbers (EANs) are supported/required when listing products in the category. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setEanSupport($eanSupport)
@@ -557,8 +547,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets expired
      *
-     * @param bool|null $expired If this field is returned as <code>true</code>, the corresponding category is no longer a valid eBay category on the site, and items may not be listed in this category. You can use the <a href=\"/api-docs/sell/taxonomy/resources/category_tree/methods/getExpiredCategories\" target=\"_blank\">getExpiredCategories</a> method (of the <b>Taxonomy API</b>) to find the leaf category that replaced the expired category. <p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $expired  If this field is returned as <code>true</code>, the corresponding category is no longer a valid eBay category on the site, and items may not be listed in this category. You can use the <a href=\"/api-docs/sell/taxonomy/resources/category_tree/methods/getExpiredCategories\" target=\"_blank\">getExpiredCategories</a> method (of the <b>Taxonomy API</b>) to find the leaf category that replaced the expired category. <p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setExpired($expired)
@@ -584,8 +573,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets intangibleEnabled
      *
-     * @param bool|null $intangibleEnabled If this field is returned as <code>true</code>, the category supports the listing of intangible goods or services.
-     *
+     * @param  bool|null  $intangibleEnabled  If this field is returned as <code>true</code>, the category supports the listing of intangible goods or services.
      * @return self
      */
     public function setIntangibleEnabled($intangibleEnabled)
@@ -611,8 +599,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets isbnSupport
      *
-     * @param string|null $isbnSupport This enumerated value indicates whether or not International Standard Book Numbers (ISBNs) are supported/required when listing products in the specified category. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $isbnSupport  This enumerated value indicates whether or not International Standard Book Numbers (ISBNs) are supported/required when listing products in the specified category. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setIsbnSupport($isbnSupport)
@@ -638,8 +625,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets lsd
      *
-     * @param bool|null $lsd If this field (Lot Size Disabled) is returned as <code>true</code>, the corresponding category does not support lot listings. A lot listing is a listing that features multiple related items that must be purchased by one buyer in one transaction. <p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $lsd  If this field (Lot Size Disabled) is returned as <code>true</code>, the corresponding category does not support lot listings. A lot listing is a listing that features multiple related items that must be purchased by one buyer in one transaction. <p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setLsd($lsd)
@@ -665,8 +651,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets minimumReservePrice
      *
-     * @param float|null $minimumReservePrice Indicates the Minimum Reserve Price for an auction listing in this category. If there is no Minimum Reserve Price, a value of <code>0.0</code> is returned in this field.
-     *
+     * @param  float|null  $minimumReservePrice  Indicates the Minimum Reserve Price for an auction listing in this category. If there is no Minimum Reserve Price, a value of <code>0.0</code> is returned in this field.
      * @return self
      */
     public function setMinimumReservePrice($minimumReservePrice)
@@ -692,8 +677,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets orpa
      *
-     * @param bool|null $orpa This field (Override Reserve Price Allowed) is returned as <code>true</code> if the eBay marketplace's default policy is to allow reserve prices for auction listings, but the corresponding category does not allow a reserve price. <p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>This field is not returned if the marketplace does not permit reserve prices.</span></p>
-     *
+     * @param  bool|null  $orpa  This field (Override Reserve Price Allowed) is returned as <code>true</code> if the eBay marketplace's default policy is to allow reserve prices for auction listings, but the corresponding category does not allow a reserve price. <p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>This field is not returned if the marketplace does not permit reserve prices.</span></p>
      * @return self
      */
     public function setOrpa($orpa)
@@ -719,8 +703,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets orra
      *
-     * @param bool|null $orra If this field (Override Reduce Reserve Allowed) is returned as <code>true</code>, the seller can reduce or remove a reserve price that had already been reduced for an active auction listing.
-     *
+     * @param  bool|null  $orra  If this field (Override Reduce Reserve Allowed) is returned as <code>true</code>, the seller can reduce or remove a reserve price that had already been reduced for an active auction listing.
      * @return self
      */
     public function setOrra($orra)
@@ -746,8 +729,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets paymentMethods
      *
-     * @param string[]|null $paymentMethods An array that indicates the acceptable offline payment methods that can be used when listing an item for sale in the corresponding category.
-     *
+     * @param  string[]|null  $paymentMethods  An array that indicates the acceptable offline payment methods that can be used when listing an item for sale in the corresponding category.
      * @return self
      */
     public function setPaymentMethods($paymentMethods)
@@ -773,8 +755,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets reduceReserveAllowed
      *
-     * @param bool|null $reduceReserveAllowed If this field (Reduce Reserve Allowed) is <code>true</code>, the corresponding leaf category allows the seller to reduce an item's reserve price. If false, this field is not returned in the response and the corresponding leaf category on the site do not normally allow sellers to reduce an item's reserve price.<p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $reduceReserveAllowed  If this field (Reduce Reserve Allowed) is <code>true</code>, the corresponding leaf category allows the seller to reduce an item's reserve price. If false, this field is not returned in the response and the corresponding leaf category on the site do not normally allow sellers to reduce an item's reserve price.<p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setReduceReserveAllowed($reduceReserveAllowed)
@@ -800,8 +781,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets reservePriceAllowed
      *
-     * @param bool|null $reservePriceAllowed This field indicates whether reserve prices are allowed for auction listings in this category. This field returns as <code>true</code> when the category supports reserve prices, or <code>false</code> if the eBay marketplace does not permit reserve prices or the category override blocks reserve prices (<b>orpa</b> is <code>true</code>).
-     *
+     * @param  bool|null  $reservePriceAllowed  This field indicates whether reserve prices are allowed for auction listings in this category. This field returns as <code>true</code> when the category supports reserve prices, or <code>false</code> if the eBay marketplace does not permit reserve prices or the category override blocks reserve prices (<b>orpa</b> is <code>true</code>).
      * @return self
      */
     public function setReservePriceAllowed($reservePriceAllowed)
@@ -827,8 +807,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets upcSupport
      *
-     * @param string|null $upcSupport This enumerated value indicates whether or not the category on the specified eBay site supports the use of Universal Product Codes (UPCs) to help create a listing. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $upcSupport  This enumerated value indicates whether or not the category on the specified eBay site supports the use of Universal Product Codes (UPCs) to help create a listing. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ProductIdentiferEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setUpcSupport($upcSupport)
@@ -854,8 +833,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets valueCategory
      *
-     * @param bool|null $valueCategory When returned as <code>true</code>, this boolean indicates that the leaf category for the specified site is designated by eBay as a value category. Value categories can be used as a secondary category for a listing at no extra charge.
-     *
+     * @param  bool|null  $valueCategory  When returned as <code>true</code>, this boolean indicates that the leaf category for the specified site is designated by eBay as a value category. Value categories can be used as a secondary category for a listing at no extra charge.
      * @return self
      */
     public function setValueCategory($valueCategory)
@@ -881,8 +859,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets virtual
      *
-     * @param bool|null $virtual If this field is returned as <code>true</code>, the corresponding category is an eBay virtual category, a category in which items may not be listed.<p>This field is only returned when <code>true</code> (not returned when false).</p>
-     *
+     * @param  bool|null  $virtual  If this field is returned as <code>true</code>, the corresponding category is an eBay virtual category, a category in which items may not be listed.<p>This field is only returned when <code>true</code> (not returned when false).</p>
      * @return self
      */
     public function setVirtual($virtual)
@@ -894,12 +871,11 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -909,8 +885,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -922,10 +897,8 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -939,9 +912,7 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -950,15 +921,16 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -984,5 +956,3 @@ class CategoryPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

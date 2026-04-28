@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse;
 use Zislogic\Ebay\Api\Metadata\Models\EbayCompatibilityPropertyName;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class CompatibilityPropertyNamesCommand extends Command
 {
@@ -31,10 +32,10 @@ final class CompatibilityPropertyNamesCommand extends Command
 
         $this->info("Fetching property names for category {$categoryId} on {$marketplace}...");
 
-        $request = new PropertyNamesRequest();
+        $request = new PropertyNamesRequest;
         $request->setCategoryId($categoryId);
 
-        /** @var \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse $response */
+        /** @var PropertyNamesResponse $response */
         $response = $this->callWithRetry(
             fn () => $client->compatibilities()->getCompatibilityPropertyNames($marketplace, $request),
         );

@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ItemConditionPolicy
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,72 +30,76 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ItemConditionPolicy Class Doc Comment
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
+class ItemConditionPolicy implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ItemConditionPolicy';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'categoryId' => 'string',
         'categoryTreeId' => 'string',
         'itemConditionRequired' => 'bool',
-        'itemConditions' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ItemCondition[]'
+        'itemConditions' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ItemCondition[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'categoryId' => null,
         'categoryTreeId' => null,
         'itemConditionRequired' => null,
-        'itemConditions' => null
+        'itemConditions' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'categoryId' => false,
         'categoryTreeId' => false,
         'itemConditionRequired' => false,
-        'itemConditions' => false
+        'itemConditions' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -118,8 +124,6 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -129,7 +133,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -139,7 +143,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -148,9 +152,6 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -159,9 +160,6 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -178,7 +176,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'categoryId' => 'categoryId',
         'categoryTreeId' => 'categoryTreeId',
         'itemConditionRequired' => 'itemConditionRequired',
-        'itemConditions' => 'itemConditions'
+        'itemConditions' => 'itemConditions',
     ];
 
     /**
@@ -190,7 +188,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'categoryId' => 'setCategoryId',
         'categoryTreeId' => 'setCategoryTreeId',
         'itemConditionRequired' => 'setItemConditionRequired',
-        'itemConditions' => 'setItemConditions'
+        'itemConditions' => 'setItemConditions',
     ];
 
     /**
@@ -202,7 +200,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'categoryId' => 'getCategoryId',
         'categoryTreeId' => 'getCategoryTreeId',
         'itemConditionRequired' => 'getItemConditionRequired',
-        'itemConditions' => 'getItemConditions'
+        'itemConditions' => 'getItemConditions',
     ];
 
     /**
@@ -246,7 +244,6 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -257,8 +254,8 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -269,14 +266,12 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -309,7 +304,6 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets categoryId
      *
@@ -323,8 +317,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The category ID to which the item-condition policy applies.
-     *
+     * @param  string|null  $categoryId  The category ID to which the item-condition policy applies.
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -350,8 +343,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets categoryTreeId
      *
-     * @param string|null $categoryTreeId A value that indicates the root node of the category tree used for the response set. Each marketplace is based on a category tree whose root node is indicated by this unique category ID value. All category policy information returned by this call pertains to the categories included below this root node of the tree.    <br><br>A <i>category tree</i> is a hierarchical framework of eBay categories that begins at the root node of the tree and extends to include all the child nodes in the tree. Each child node in the tree is an eBay category that is represented by a unique <b>categoryId</b> value. Within a category tree, the root node has no parent node and <i>leaf nodes</i> are nodes that have no child nodes.
-     *
+     * @param  string|null  $categoryTreeId  A value that indicates the root node of the category tree used for the response set. Each marketplace is based on a category tree whose root node is indicated by this unique category ID value. All category policy information returned by this call pertains to the categories included below this root node of the tree.    <br><br>A <i>category tree</i> is a hierarchical framework of eBay categories that begins at the root node of the tree and extends to include all the child nodes in the tree. Each child node in the tree is an eBay category that is represented by a unique <b>categoryId</b> value. Within a category tree, the root node has no parent node and <i>leaf nodes</i> are nodes that have no child nodes.
      * @return self
      */
     public function setCategoryTreeId($categoryTreeId)
@@ -377,8 +369,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets itemConditionRequired
      *
-     * @param bool|null $itemConditionRequired This flag denotes whether or not you must list the item condition in a listing for the specified category. If set to <code>true</code>, you must specify an item condition for the associated category.
-     *
+     * @param  bool|null  $itemConditionRequired  This flag denotes whether or not you must list the item condition in a listing for the specified category. If set to <code>true</code>, you must specify an item condition for the associated category.
      * @return self
      */
     public function setItemConditionRequired($itemConditionRequired)
@@ -394,7 +385,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets itemConditions
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemCondition[]|null
+     * @return ItemCondition[]|null
      */
     public function getItemConditions()
     {
@@ -404,8 +395,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets itemConditions
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ItemCondition[]|null $itemConditions The item-condition values allowed in the category.<br><br><span class=\"tablenote\"><b>Note:</b> The ‘Seller Refurbished’ item condition (condition ID 2500) has been replaced by the 'Excellent - Refurbished', 'Very Good - Refurbished', and 'Good - Refurbished' item conditions in a select number of eBay marketplaces and categories.<br/><br/>Similar to the ‘Certified Refurbished’ item condition (condition ID 2000), a seller’s OAuth user token will have to be used instead of an OAuth application token, since each seller must  go through an application and qualification process before using any of these new refurbished item conditions in supported categories. If a seller is not qualified to use the new refurbished item conditions, these item condition values will not be returned by <b>getItemConditionPolicies</b>.</span>
-     *
+     * @param  ItemCondition[]|null  $itemConditions  The item-condition values allowed in the category.<br><br><span class=\"tablenote\"><b>Note:</b> The ‘Seller Refurbished’ item condition (condition ID 2500) has been replaced by the 'Excellent - Refurbished', 'Very Good - Refurbished', and 'Good - Refurbished' item conditions in a select number of eBay marketplaces and categories.<br/><br/>Similar to the ‘Certified Refurbished’ item condition (condition ID 2000), a seller’s OAuth user token will have to be used instead of an OAuth application token, since each seller must  go through an application and qualification process before using any of these new refurbished item conditions in supported categories. If a seller is not qualified to use the new refurbished item conditions, these item condition values will not be returned by <b>getItemConditionPolicies</b>.</span>
      * @return self
      */
     public function setItemConditions($itemConditions)
@@ -417,12 +407,11 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -432,8 +421,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -445,10 +433,8 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -462,9 +448,7 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -473,15 +457,16 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -507,5 +492,3 @@ class ItemConditionPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

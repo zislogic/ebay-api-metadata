@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ItemConditionDescriptorValueConstraint
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,67 +30,72 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ItemConditionDescriptorValueConstraint Class Doc Comment
  *
  * @category Class
+ *
  * @description This type shows the constraints on a condition descriptor value, such as any associated condition descriptor ID and condition descriptor value IDs required for a listing.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAccess, \JsonSerializable
+class ItemConditionDescriptorValueConstraint implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ItemConditionDescriptorValueConstraint';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'applicableToConditionDescriptorId' => 'string',
-        'applicableToConditionDescriptorValueIds' => 'string[]'
+        'applicableToConditionDescriptorValueIds' => 'string[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'applicableToConditionDescriptorId' => null,
-        'applicableToConditionDescriptorValueIds' => null
+        'applicableToConditionDescriptorValueIds' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'applicableToConditionDescriptorId' => false,
-        'applicableToConditionDescriptorValueIds' => false
+        'applicableToConditionDescriptorValueIds' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -113,8 +120,6 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -124,7 +129,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -134,7 +139,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -143,9 +148,6 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -154,9 +156,6 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -171,7 +170,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
      */
     protected static $attributeMap = [
         'applicableToConditionDescriptorId' => 'applicableToConditionDescriptorId',
-        'applicableToConditionDescriptorValueIds' => 'applicableToConditionDescriptorValueIds'
+        'applicableToConditionDescriptorValueIds' => 'applicableToConditionDescriptorValueIds',
     ];
 
     /**
@@ -181,7 +180,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
      */
     protected static $setters = [
         'applicableToConditionDescriptorId' => 'setApplicableToConditionDescriptorId',
-        'applicableToConditionDescriptorValueIds' => 'setApplicableToConditionDescriptorValueIds'
+        'applicableToConditionDescriptorValueIds' => 'setApplicableToConditionDescriptorValueIds',
     ];
 
     /**
@@ -191,7 +190,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
      */
     protected static $getters = [
         'applicableToConditionDescriptorId' => 'getApplicableToConditionDescriptorId',
-        'applicableToConditionDescriptorValueIds' => 'getApplicableToConditionDescriptorValueIds'
+        'applicableToConditionDescriptorValueIds' => 'getApplicableToConditionDescriptorValueIds',
     ];
 
     /**
@@ -235,7 +234,6 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -246,8 +244,8 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -256,14 +254,12 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -296,7 +292,6 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets applicableToConditionDescriptorId
      *
@@ -310,8 +305,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Sets applicableToConditionDescriptorId
      *
-     * @param string|null $applicableToConditionDescriptorId This string is returned if the corresponding condition descriptor value requires an associated condition descriptor that must also be specified in a listing. The condition descriptor ID for the associated condition descriptors is returned here.
-     *
+     * @param  string|null  $applicableToConditionDescriptorId  This string is returned if the corresponding condition descriptor value requires an associated condition descriptor that must also be specified in a listing. The condition descriptor ID for the associated condition descriptors is returned here.
      * @return self
      */
     public function setApplicableToConditionDescriptorId($applicableToConditionDescriptorId)
@@ -337,8 +331,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Sets applicableToConditionDescriptorValueIds
      *
-     * @param string[]|null $applicableToConditionDescriptorValueIds This array is returned if the corresponding condition descriptor value is required for one or more associated condition descriptor values that must also be specified in a listing. The condition descriptor values IDs for the associated condition descriptor values are returned here.
-     *
+     * @param  string[]|null  $applicableToConditionDescriptorValueIds  This array is returned if the corresponding condition descriptor value is required for one or more associated condition descriptor values that must also be specified in a listing. The condition descriptor values IDs for the associated condition descriptor values are returned here.
      * @return self
      */
     public function setApplicableToConditionDescriptorValueIds($applicableToConditionDescriptorValueIds)
@@ -350,12 +343,11 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -365,8 +357,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -378,10 +369,8 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -395,9 +384,7 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -406,15 +393,16 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -440,5 +428,3 @@ class ItemConditionDescriptorValueConstraint implements ModelInterface, ArrayAcc
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

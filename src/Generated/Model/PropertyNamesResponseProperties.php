@@ -1,12 +1,14 @@
 <?php
+
 /**
  * PropertyNamesResponseProperties
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,67 +30,72 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * PropertyNamesResponseProperties Class Doc Comment
  *
  * @category Class
+ *
  * @description This type defines the properties and dataset for a specified category.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \JsonSerializable
+class PropertyNamesResponseProperties implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'PropertyNamesResponseProperties';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'dataset' => 'string',
-        'propertyNames' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponsePropertyNames[]'
+        'propertyNames' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponsePropertyNames[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'dataset' => null,
-        'propertyNames' => null
+        'propertyNames' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'dataset' => false,
-        'propertyNames' => false
+        'propertyNames' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -113,8 +120,6 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -124,7 +129,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -134,7 +139,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -143,9 +148,6 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -154,9 +156,6 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -171,7 +170,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
      */
     protected static $attributeMap = [
         'dataset' => 'dataset',
-        'propertyNames' => 'propertyNames'
+        'propertyNames' => 'propertyNames',
     ];
 
     /**
@@ -181,7 +180,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
      */
     protected static $setters = [
         'dataset' => 'setDataset',
-        'propertyNames' => 'setPropertyNames'
+        'propertyNames' => 'setPropertyNames',
     ];
 
     /**
@@ -191,7 +190,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
      */
     protected static $getters = [
         'dataset' => 'getDataset',
-        'propertyNames' => 'getPropertyNames'
+        'propertyNames' => 'getPropertyNames',
     ];
 
     /**
@@ -235,7 +234,6 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -246,8 +244,8 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -256,14 +254,12 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -296,7 +292,6 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets dataset
      *
@@ -310,8 +305,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Sets dataset
      *
-     * @param string|null $dataset This field defines the types of properties are returned for the specified catalog-enabled category.<br><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul>
-     *
+     * @param  string|null  $dataset  This field defines the types of properties are returned for the specified catalog-enabled category.<br><br><b>Valid values:</b><ul><li><code>DisplayableProductDetails</code>: Properties for use in a user interface to describe products.</li><li><code>DisplayableSearchResults</code>: Properties for use in results for product searches.</li><li><code>Searchable</code>: Properties for use in searches.</li><li><code>Sortable</code>: Properties that are suitable for sorting.</li></ul>
      * @return self
      */
     public function setDataset($dataset)
@@ -327,7 +321,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Gets propertyNames
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponsePropertyNames[]|null
+     * @return PropertyNamesResponsePropertyNames[]|null
      */
     public function getPropertyNames()
     {
@@ -337,8 +331,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Sets propertyNames
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponsePropertyNames[]|null $propertyNames This array specifies the names of the properties associated with the specified category in the specified marketplace.<br><br>For example, typical vehicle property names are 'Make', 'Model', 'Year', 'Engine', and 'Trim', but will vary based on the eBay marketplace and the eBay category.
-     *
+     * @param  PropertyNamesResponsePropertyNames[]|null  $propertyNames  This array specifies the names of the properties associated with the specified category in the specified marketplace.<br><br>For example, typical vehicle property names are 'Make', 'Model', 'Year', 'Engine', and 'Trim', but will vary based on the eBay marketplace and the eBay category.
      * @return self
      */
     public function setPropertyNames($propertyNames)
@@ -350,12 +343,11 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -365,8 +357,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -378,10 +369,8 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -395,9 +384,7 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -406,15 +393,16 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -440,5 +428,3 @@ class PropertyNamesResponseProperties implements ModelInterface, ArrayAccess, \J
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

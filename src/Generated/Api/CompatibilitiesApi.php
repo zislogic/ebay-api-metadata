@@ -1,11 +1,13 @@
 <?php
+
 /**
  * CompatibilitiesApi
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -31,23 +33,35 @@ use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
+use GuzzleHttp\Utils;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Zislogic\Ebay\Api\Metadata\Generated\ApiException;
 use Zislogic\Ebay\Api\Metadata\Generated\Configuration;
-use Zislogic\Ebay\Api\Metadata\Generated\FormDataProcessor;
 use Zislogic\Ebay\Api\Metadata\Generated\HeaderSelector;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse;
 use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * CompatibilitiesApi Class Doc Comment
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 class CompatibilitiesApi
@@ -72,7 +86,7 @@ class CompatibilitiesApi
      */
     protected $hostIndex;
 
-    /** @var string[] $contentTypes **/
+    /** @var string[] * */
     public const contentTypes = [
         'getCompatibilitiesBySpecification' => [
             'application/json',
@@ -92,10 +106,7 @@ class CompatibilitiesApi
     ];
 
     /**
-     * @param ClientInterface $client
-     * @param Configuration   $config
-     * @param HeaderSelector  $selector
-     * @param int             $hostIndex (Optional) host index to select the list of hosts if defined in the OpenAPI spec
+     * @param  int  $hostIndex  (Optional) host index to select the list of hosts if defined in the OpenAPI spec
      */
     public function __construct(
         ?ClientInterface $client = null,
@@ -103,16 +114,16 @@ class CompatibilitiesApi
         ?HeaderSelector $selector = null,
         int $hostIndex = 0
     ) {
-        $this->client = $client ?: new Client();
+        $this->client = $client ?: new Client;
         $this->config = $config ?: Configuration::getDefaultConfiguration();
-        $this->headerSelector = $selector ?: new HeaderSelector();
+        $this->headerSelector = $selector ?: new HeaderSelector;
         $this->hostIndex = $hostIndex;
     }
 
     /**
      * Set the host index
      *
-     * @param int $hostIndex Host index (required)
+     * @param  int  $hostIndex  Host index (required)
      */
     public function setHostIndex($hostIndex): void
     {
@@ -140,36 +151,37 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilitiesBySpecification
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest|null $specificationRequest This type defines the properties and specifications to use to search for compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  SpecificationRequest|null  $specificationRequest  This type defines the properties and specifications to use to search for compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @return SpecificationResponse
      *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse
      */
-    public function getCompatibilitiesBySpecification($xEBAYCMARKETPLACEID , $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
+    public function getCompatibilitiesBySpecification($xEBAYCMARKETPLACEID, $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
     {
-        list($response) = $this->getCompatibilitiesBySpecificationWithHttpInfo($xEBAYCMARKETPLACEID , $specificationRequest, $contentType);
+        [$response] = $this->getCompatibilitiesBySpecificationWithHttpInfo($xEBAYCMARKETPLACEID, $specificationRequest, $contentType);
+
         return $response;
     }
 
     /**
      * Operation getCompatibilitiesBySpecificationWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest|null $specificationRequest This type defines the properties and specifications to use to search for compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
-     *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  SpecificationRequest|null  $specificationRequest  This type defines the properties and specifications to use to search for compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
      * @return array of \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
      */
-    public function getCompatibilitiesBySpecificationWithHttpInfo($xEBAYCMARKETPLACEID , $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
+    public function getCompatibilitiesBySpecificationWithHttpInfo($xEBAYCMARKETPLACEID, $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
     {
-        $request = $this->getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID , $specificationRequest, $contentType);
+        $request = $this->getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID, $specificationRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -193,8 +205,7 @@ class CompatibilitiesApi
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse',
@@ -202,8 +213,6 @@ class CompatibilitiesApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -234,7 +243,6 @@ class CompatibilitiesApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -243,17 +251,17 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilitiesBySpecificationAsync
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest|null $specificationRequest This type defines the properties and specifications to use to search for compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  SpecificationRequest|null  $specificationRequest  This type defines the properties and specifications to use to search for compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilitiesBySpecificationAsync($xEBAYCMARKETPLACEID , $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
+    public function getCompatibilitiesBySpecificationAsync($xEBAYCMARKETPLACEID, $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
     {
-        return $this->getCompatibilitiesBySpecificationAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $specificationRequest, $contentType)
+        return $this->getCompatibilitiesBySpecificationAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $specificationRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -264,25 +272,25 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilitiesBySpecificationAsyncWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest|null $specificationRequest This type defines the properties and specifications to use to search for compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  SpecificationRequest|null  $specificationRequest  This type defines the properties and specifications to use to search for compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilitiesBySpecificationAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
+    public function getCompatibilitiesBySpecificationAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
     {
         $returnType = '\Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationResponse';
-        $request = $this->getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID , $specificationRequest, $contentType);
+        $request = $this->getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID, $specificationRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
                     if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
+                        $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                         if ($returnType !== 'string') {
@@ -293,7 +301,7 @@ class CompatibilitiesApi
                     return [
                         ObjectSerializer::deserialize($content, $returnType, []),
                         $response->getStatusCode(),
-                        $response->getHeaders()
+                        $response->getHeaders(),
                     ];
                 },
                 function ($exception) {
@@ -316,15 +324,15 @@ class CompatibilitiesApi
     /**
      * Create request for operation 'getCompatibilitiesBySpecification'
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\SpecificationRequest|null $specificationRequest This type defines the properties and specifications to use to search for compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  SpecificationRequest|null  $specificationRequest  This type defines the properties and specifications to use to search for compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilitiesBySpecification'] to see the possible values for this operation
+     * @return Request
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID , $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
+    public function getCompatibilitiesBySpecificationRequest($xEBAYCMARKETPLACEID, $specificationRequest = null, string $contentType = self::contentTypes['getCompatibilitiesBySpecification'][0])
     {
 
         // verify the required parameter 'xEBAYCMARKETPLACEID' is set
@@ -341,15 +349,12 @@ class CompatibilitiesApi
             );
         }
 
-
-
         $resourcePath = '/compatibilities/get_compatibilities_by_specification';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($xEBAYCMARKETPLACEID !== null) {
@@ -360,10 +365,8 @@ class CompatibilitiesApi
             $headerParams['Content-Type'] = ObjectSerializer::toHeaderValue($contentType);
         }
 
-
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/json'],
             $contentType,
             $multipart
         );
@@ -371,8 +374,8 @@ class CompatibilitiesApi
         // for model (json/xml)
         if (isset($specificationRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($specificationRequest));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($specificationRequest));
             } else {
                 $httpBody = $specificationRequest;
             }
@@ -384,7 +387,7 @@ class CompatibilitiesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
@@ -392,8 +395,8 @@ class CompatibilitiesApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -401,12 +404,12 @@ class CompatibilitiesApi
         }
 
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
 
         $defaultHeaders = [];
@@ -422,9 +425,10 @@ class CompatibilitiesApi
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
+
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -433,36 +437,37 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyNames
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest|null $propertyNamesRequest This type defines the properties used to retrieve compatibility property names. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyNamesRequest|null  $propertyNamesRequest  This type defines the properties used to retrieve compatibility property names. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @return PropertyNamesResponse
      *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse
      */
-    public function getCompatibilityPropertyNames($xEBAYCMARKETPLACEID , $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
+    public function getCompatibilityPropertyNames($xEBAYCMARKETPLACEID, $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
     {
-        list($response) = $this->getCompatibilityPropertyNamesWithHttpInfo($xEBAYCMARKETPLACEID , $propertyNamesRequest, $contentType);
+        [$response] = $this->getCompatibilityPropertyNamesWithHttpInfo($xEBAYCMARKETPLACEID, $propertyNamesRequest, $contentType);
+
         return $response;
     }
 
     /**
      * Operation getCompatibilityPropertyNamesWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest|null $propertyNamesRequest This type defines the properties used to retrieve compatibility property names. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
-     *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyNamesRequest|null  $propertyNamesRequest  This type defines the properties used to retrieve compatibility property names. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
      * @return array of \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
      */
-    public function getCompatibilityPropertyNamesWithHttpInfo($xEBAYCMARKETPLACEID , $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
+    public function getCompatibilityPropertyNamesWithHttpInfo($xEBAYCMARKETPLACEID, $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
     {
-        $request = $this->getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID , $propertyNamesRequest, $contentType);
+        $request = $this->getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID, $propertyNamesRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -486,8 +491,7 @@ class CompatibilitiesApi
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse',
@@ -495,8 +499,6 @@ class CompatibilitiesApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -527,7 +529,6 @@ class CompatibilitiesApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -536,17 +537,17 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyNamesAsync
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest|null $propertyNamesRequest This type defines the properties used to retrieve compatibility property names. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyNamesRequest|null  $propertyNamesRequest  This type defines the properties used to retrieve compatibility property names. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilityPropertyNamesAsync($xEBAYCMARKETPLACEID , $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
+    public function getCompatibilityPropertyNamesAsync($xEBAYCMARKETPLACEID, $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
     {
-        return $this->getCompatibilityPropertyNamesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $propertyNamesRequest, $contentType)
+        return $this->getCompatibilityPropertyNamesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $propertyNamesRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -557,25 +558,25 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyNamesAsyncWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest|null $propertyNamesRequest This type defines the properties used to retrieve compatibility property names. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyNamesRequest|null  $propertyNamesRequest  This type defines the properties used to retrieve compatibility property names. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilityPropertyNamesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
+    public function getCompatibilityPropertyNamesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
     {
         $returnType = '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesResponse';
-        $request = $this->getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID , $propertyNamesRequest, $contentType);
+        $request = $this->getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID, $propertyNamesRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
                     if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
+                        $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                         if ($returnType !== 'string') {
@@ -586,7 +587,7 @@ class CompatibilitiesApi
                     return [
                         ObjectSerializer::deserialize($content, $returnType, []),
                         $response->getStatusCode(),
-                        $response->getHeaders()
+                        $response->getHeaders(),
                     ];
                 },
                 function ($exception) {
@@ -609,15 +610,15 @@ class CompatibilitiesApi
     /**
      * Create request for operation 'getCompatibilityPropertyNames'
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyNamesRequest|null $propertyNamesRequest This type defines the properties used to retrieve compatibility property names. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyNamesRequest|null  $propertyNamesRequest  This type defines the properties used to retrieve compatibility property names. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyNames'] to see the possible values for this operation
+     * @return Request
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID , $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
+    public function getCompatibilityPropertyNamesRequest($xEBAYCMARKETPLACEID, $propertyNamesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyNames'][0])
     {
 
         // verify the required parameter 'xEBAYCMARKETPLACEID' is set
@@ -634,15 +635,12 @@ class CompatibilitiesApi
             );
         }
 
-
-
         $resourcePath = '/compatibilities/get_compatibility_property_names';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($xEBAYCMARKETPLACEID !== null) {
@@ -653,10 +651,8 @@ class CompatibilitiesApi
             $headerParams['Content-Type'] = ObjectSerializer::toHeaderValue($contentType);
         }
 
-
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/json'],
             $contentType,
             $multipart
         );
@@ -664,8 +660,8 @@ class CompatibilitiesApi
         // for model (json/xml)
         if (isset($propertyNamesRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($propertyNamesRequest));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($propertyNamesRequest));
             } else {
                 $httpBody = $propertyNamesRequest;
             }
@@ -677,7 +673,7 @@ class CompatibilitiesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
@@ -685,8 +681,8 @@ class CompatibilitiesApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -694,12 +690,12 @@ class CompatibilitiesApi
         }
 
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
 
         $defaultHeaders = [];
@@ -715,9 +711,10 @@ class CompatibilitiesApi
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
+
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -726,36 +723,37 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyValues
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest|null $propertyValuesRequest This type defines the category ID and property name for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyValuesRequest|null  $propertyValuesRequest  This type defines the category ID and property name for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return PropertyValuesResponse
      *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse
      */
-    public function getCompatibilityPropertyValues($xEBAYCMARKETPLACEID , $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
+    public function getCompatibilityPropertyValues($xEBAYCMARKETPLACEID, $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
     {
-        list($response) = $this->getCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID , $propertyValuesRequest, $contentType);
+        [$response] = $this->getCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID, $propertyValuesRequest, $contentType);
+
         return $response;
     }
 
     /**
      * Operation getCompatibilityPropertyValuesWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest|null $propertyValuesRequest This type defines the category ID and property name for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
-     *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyValuesRequest|null  $propertyValuesRequest  This type defines the category ID and property name for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
      * @return array of \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
      */
-    public function getCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID , $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
+    public function getCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID, $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
     {
-        $request = $this->getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $propertyValuesRequest, $contentType);
+        $request = $this->getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $propertyValuesRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -779,8 +777,7 @@ class CompatibilitiesApi
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse',
@@ -788,8 +785,6 @@ class CompatibilitiesApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -820,7 +815,6 @@ class CompatibilitiesApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -829,17 +823,17 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyValuesAsync
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest|null $propertyValuesRequest This type defines the category ID and property name for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyValuesRequest|null  $propertyValuesRequest  This type defines the category ID and property name for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilityPropertyValuesAsync($xEBAYCMARKETPLACEID , $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
+    public function getCompatibilityPropertyValuesAsync($xEBAYCMARKETPLACEID, $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
     {
-        return $this->getCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $propertyValuesRequest, $contentType)
+        return $this->getCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $propertyValuesRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -850,25 +844,25 @@ class CompatibilitiesApi
     /**
      * Operation getCompatibilityPropertyValuesAsyncWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest|null $propertyValuesRequest This type defines the category ID and property name for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyValuesRequest|null  $propertyValuesRequest  This type defines the category ID and property name for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
+    public function getCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
     {
         $returnType = '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse';
-        $request = $this->getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $propertyValuesRequest, $contentType);
+        $request = $this->getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $propertyValuesRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
                     if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
+                        $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                         if ($returnType !== 'string') {
@@ -879,7 +873,7 @@ class CompatibilitiesApi
                     return [
                         ObjectSerializer::deserialize($content, $returnType, []),
                         $response->getStatusCode(),
-                        $response->getHeaders()
+                        $response->getHeaders(),
                     ];
                 },
                 function ($exception) {
@@ -902,15 +896,15 @@ class CompatibilitiesApi
     /**
      * Create request for operation 'getCompatibilityPropertyValues'
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest|null $propertyValuesRequest This type defines the category ID and property name for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  PropertyValuesRequest|null  $propertyValuesRequest  This type defines the category ID and property name for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return Request
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
+    public function getCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $propertyValuesRequest = null, string $contentType = self::contentTypes['getCompatibilityPropertyValues'][0])
     {
 
         // verify the required parameter 'xEBAYCMARKETPLACEID' is set
@@ -927,15 +921,12 @@ class CompatibilitiesApi
             );
         }
 
-
-
         $resourcePath = '/compatibilities/get_compatibility_property_values';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($xEBAYCMARKETPLACEID !== null) {
@@ -946,10 +937,8 @@ class CompatibilitiesApi
             $headerParams['Content-Type'] = ObjectSerializer::toHeaderValue($contentType);
         }
 
-
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/json'],
             $contentType,
             $multipart
         );
@@ -957,8 +946,8 @@ class CompatibilitiesApi
         // for model (json/xml)
         if (isset($propertyValuesRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($propertyValuesRequest));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($propertyValuesRequest));
             } else {
                 $httpBody = $propertyValuesRequest;
             }
@@ -970,7 +959,7 @@ class CompatibilitiesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
@@ -978,8 +967,8 @@ class CompatibilitiesApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -987,12 +976,12 @@ class CompatibilitiesApi
         }
 
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
 
         $defaultHeaders = [];
@@ -1008,9 +997,10 @@ class CompatibilitiesApi
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
+
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1019,36 +1009,37 @@ class CompatibilitiesApi
     /**
      * Operation getMultiCompatibilityPropertyValues
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest|null $multiCompatibilityPropertyValuesRequest This type defines the category ID and property names for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  MultiCompatibilityPropertyValuesRequest|null  $multiCompatibilityPropertyValuesRequest  This type defines the category ID and property names for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return MultiCompatibilityPropertyValuesResponse
      *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse
      */
-    public function getMultiCompatibilityPropertyValues($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
+    public function getMultiCompatibilityPropertyValues($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
     {
-        list($response) = $this->getMultiCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest, $contentType);
+        [$response] = $this->getMultiCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest, $contentType);
+
         return $response;
     }
 
     /**
      * Operation getMultiCompatibilityPropertyValuesWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest|null $multiCompatibilityPropertyValuesRequest This type defines the category ID and property names for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
-     *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  MultiCompatibilityPropertyValuesRequest|null  $multiCompatibilityPropertyValuesRequest  This type defines the category ID and property names for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
      * @return array of \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
      */
-    public function getMultiCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
+    public function getMultiCompatibilityPropertyValuesWithHttpInfo($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
     {
-        $request = $this->getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest, $contentType);
+        $request = $this->getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1072,8 +1063,7 @@ class CompatibilitiesApi
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse',
@@ -1081,8 +1071,6 @@ class CompatibilitiesApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -1113,7 +1101,6 @@ class CompatibilitiesApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1122,17 +1109,17 @@ class CompatibilitiesApi
     /**
      * Operation getMultiCompatibilityPropertyValuesAsync
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest|null $multiCompatibilityPropertyValuesRequest This type defines the category ID and property names for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  MultiCompatibilityPropertyValuesRequest|null  $multiCompatibilityPropertyValuesRequest  This type defines the category ID and property names for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMultiCompatibilityPropertyValuesAsync($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
+    public function getMultiCompatibilityPropertyValuesAsync($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
     {
-        return $this->getMultiCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest, $contentType)
+        return $this->getMultiCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1143,25 +1130,25 @@ class CompatibilitiesApi
     /**
      * Operation getMultiCompatibilityPropertyValuesAsyncWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest|null $multiCompatibilityPropertyValuesRequest This type defines the category ID and property names for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  MultiCompatibilityPropertyValuesRequest|null  $multiCompatibilityPropertyValuesRequest  This type defines the category ID and property names for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMultiCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
+    public function getMultiCompatibilityPropertyValuesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
     {
         $returnType = '\Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesResponse';
-        $request = $this->getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest, $contentType);
+        $request = $this->getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
                     if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
+                        $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                         if ($returnType !== 'string') {
@@ -1172,7 +1159,7 @@ class CompatibilitiesApi
                     return [
                         ObjectSerializer::deserialize($content, $returnType, []),
                         $response->getStatusCode(),
-                        $response->getHeaders()
+                        $response->getHeaders(),
                     ];
                 },
                 function ($exception) {
@@ -1195,15 +1182,15 @@ class CompatibilitiesApi
     /**
      * Create request for operation 'getMultiCompatibilityPropertyValues'
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\MultiCompatibilityPropertyValuesRequest|null $multiCompatibilityPropertyValuesRequest This type defines the category ID and property names for which to retrieve values. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  MultiCompatibilityPropertyValuesRequest|null  $multiCompatibilityPropertyValuesRequest  This type defines the category ID and property names for which to retrieve values. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getMultiCompatibilityPropertyValues'] to see the possible values for this operation
+     * @return Request
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
      */
-    public function getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID , $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
+    public function getMultiCompatibilityPropertyValuesRequest($xEBAYCMARKETPLACEID, $multiCompatibilityPropertyValuesRequest = null, string $contentType = self::contentTypes['getMultiCompatibilityPropertyValues'][0])
     {
 
         // verify the required parameter 'xEBAYCMARKETPLACEID' is set
@@ -1220,15 +1207,12 @@ class CompatibilitiesApi
             );
         }
 
-
-
         $resourcePath = '/compatibilities/get_multi_compatibility_property_values';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($xEBAYCMARKETPLACEID !== null) {
@@ -1239,10 +1223,8 @@ class CompatibilitiesApi
             $headerParams['Content-Type'] = ObjectSerializer::toHeaderValue($contentType);
         }
 
-
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/json'],
             $contentType,
             $multipart
         );
@@ -1250,8 +1232,8 @@ class CompatibilitiesApi
         // for model (json/xml)
         if (isset($multiCompatibilityPropertyValuesRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($multiCompatibilityPropertyValuesRequest));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($multiCompatibilityPropertyValuesRequest));
             } else {
                 $httpBody = $multiCompatibilityPropertyValuesRequest;
             }
@@ -1263,7 +1245,7 @@ class CompatibilitiesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
@@ -1271,8 +1253,8 @@ class CompatibilitiesApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -1280,12 +1262,12 @@ class CompatibilitiesApi
         }
 
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
 
         $defaultHeaders = [];
@@ -1301,9 +1283,10 @@ class CompatibilitiesApi
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
+
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1312,36 +1295,37 @@ class CompatibilitiesApi
     /**
      * Operation getProductCompatibilities
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest|null $productRequest This type defines properties for which to find compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  ProductRequest|null  $productRequest  This type defines properties for which to find compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @return ProductResponse
      *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse
      */
-    public function getProductCompatibilities($xEBAYCMARKETPLACEID , $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
+    public function getProductCompatibilities($xEBAYCMARKETPLACEID, $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
     {
-        list($response) = $this->getProductCompatibilitiesWithHttpInfo($xEBAYCMARKETPLACEID , $productRequest, $contentType);
+        [$response] = $this->getProductCompatibilitiesWithHttpInfo($xEBAYCMARKETPLACEID, $productRequest, $contentType);
+
         return $response;
     }
 
     /**
      * Operation getProductCompatibilitiesWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest|null $productRequest This type defines properties for which to find compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
-     *
-     * @throws \Zislogic\Ebay\Api\Metadata\Generated\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  ProductRequest|null  $productRequest  This type defines properties for which to find compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
      * @return array of \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
      */
-    public function getProductCompatibilitiesWithHttpInfo($xEBAYCMARKETPLACEID , $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
+    public function getProductCompatibilitiesWithHttpInfo($xEBAYCMARKETPLACEID, $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
     {
-        $request = $this->getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID , $productRequest, $contentType);
+        $request = $this->getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID, $productRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1365,8 +1349,7 @@ class CompatibilitiesApi
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse',
@@ -1374,8 +1357,6 @@ class CompatibilitiesApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -1406,7 +1387,6 @@ class CompatibilitiesApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1415,17 +1395,17 @@ class CompatibilitiesApi
     /**
      * Operation getProductCompatibilitiesAsync
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest|null $productRequest This type defines properties for which to find compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  ProductRequest|null  $productRequest  This type defines properties for which to find compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getProductCompatibilitiesAsync($xEBAYCMARKETPLACEID , $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
+    public function getProductCompatibilitiesAsync($xEBAYCMARKETPLACEID, $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
     {
-        return $this->getProductCompatibilitiesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $productRequest, $contentType)
+        return $this->getProductCompatibilitiesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $productRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1436,25 +1416,25 @@ class CompatibilitiesApi
     /**
      * Operation getProductCompatibilitiesAsyncWithHttpInfo
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest|null $productRequest This type defines properties for which to find compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  ProductRequest|null  $productRequest  This type defines properties for which to find compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getProductCompatibilitiesAsyncWithHttpInfo($xEBAYCMARKETPLACEID , $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
+    public function getProductCompatibilitiesAsyncWithHttpInfo($xEBAYCMARKETPLACEID, $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
     {
         $returnType = '\Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse';
-        $request = $this->getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID , $productRequest, $contentType);
+        $request = $this->getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID, $productRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
                     if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
+                        $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                         if ($returnType !== 'string') {
@@ -1465,7 +1445,7 @@ class CompatibilitiesApi
                     return [
                         ObjectSerializer::deserialize($content, $returnType, []),
                         $response->getStatusCode(),
-                        $response->getHeaders()
+                        $response->getHeaders(),
                     ];
                 },
                 function ($exception) {
@@ -1488,15 +1468,15 @@ class CompatibilitiesApi
     /**
      * Create request for operation 'getProductCompatibilities'
      *
-     * @param  string $xEBAYCMARKETPLACEID This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
-     * @param  string $contentType This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
-     * @param  \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest|null $productRequest This type defines properties for which to find compatibilities. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @param  string  $xEBAYCMARKETPLACEID  This header identifies the seller&#39;s eBay marketplace.&lt;br&gt;&lt;br&gt;See &lt;a href&#x3D;\&quot;/api-docs/sell/metadata/overview.html#requirements\&quot; target&#x3D;\&quot;_blank \&quot;&gt;Metadata API requirements and restrictions&lt;/a&gt; for supported values. (required)
+     * @param  string  $contentType  This header indicates the format of the request body provided by the client.&lt;br&gt;&lt;br&gt;Its value should be set to &lt;code&gt;application/json&lt;/code&gt;.&lt;br&gt;&lt;br&gt;For more information, refer to &lt;a href&#x3D;\&quot;/api-docs/static/rest-request-components.html#HTTP\&quot; target&#x3D;\&quot;_blank \&quot;&gt;HTTP request headers&lt;/a&gt; in the &lt;a href&#x3D;\&quot;/api-docs/static/ebay-rest-landing.html\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Using eBay RESTful APIs&lt;/a&gt; guide. (required)
+     * @param  ProductRequest|null  $productRequest  This type defines properties for which to find compatibilities. (optional)
+     * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getProductCompatibilities'] to see the possible values for this operation
+     * @return Request
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
      */
-    public function getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID , $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
+    public function getProductCompatibilitiesRequest($xEBAYCMARKETPLACEID, $productRequest = null, string $contentType = self::contentTypes['getProductCompatibilities'][0])
     {
 
         // verify the required parameter 'xEBAYCMARKETPLACEID' is set
@@ -1513,15 +1493,12 @@ class CompatibilitiesApi
             );
         }
 
-
-
         $resourcePath = '/compatibilities/get_product_compatibilities';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($xEBAYCMARKETPLACEID !== null) {
@@ -1532,10 +1509,8 @@ class CompatibilitiesApi
             $headerParams['Content-Type'] = ObjectSerializer::toHeaderValue($contentType);
         }
 
-
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/json'],
             $contentType,
             $multipart
         );
@@ -1543,8 +1518,8 @@ class CompatibilitiesApi
         // for model (json/xml)
         if (isset($productRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($productRequest));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($productRequest));
             } else {
                 $httpBody = $productRequest;
             }
@@ -1556,7 +1531,7 @@ class CompatibilitiesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
@@ -1564,8 +1539,8 @@ class CompatibilitiesApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -1573,12 +1548,12 @@ class CompatibilitiesApi
         }
 
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
         // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        if (! empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
         }
 
         $defaultHeaders = [];
@@ -1594,9 +1569,10 @@ class CompatibilitiesApi
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
+
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1605,16 +1581,17 @@ class CompatibilitiesApi
     /**
      * Create http client option
      *
-     * @throws \RuntimeException on file opening failure
      * @return array of http client options
+     *
+     * @throws \RuntimeException on file opening failure
      */
     protected function createHttpClientOption()
     {
         $options = [];
         if ($this->config->getDebug()) {
             $options[RequestOptions::DEBUG] = fopen($this->config->getDebugFile(), 'a');
-            if (!$options[RequestOptions::DEBUG]) {
-                throw new \RuntimeException('Failed to open the debug file: ' . $this->config->getDebugFile());
+            if (! $options[RequestOptions::DEBUG]) {
+                throw new \RuntimeException('Failed to open the debug file: '.$this->config->getDebugFile());
             }
         }
 
@@ -1635,7 +1612,7 @@ class CompatibilitiesApi
         ResponseInterface $response
     ): array {
         if ($dataType === '\SplFileObject') {
-            $content = $response->getBody(); //stream goes to serializer
+            $content = $response->getBody(); // stream goes to serializer
         } else {
             $content = (string) $response->getBody();
             if ($dataType !== 'string') {
@@ -1658,7 +1635,7 @@ class CompatibilitiesApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 

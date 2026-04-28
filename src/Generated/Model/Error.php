@@ -1,12 +1,14 @@
 <?php
+
 /**
  * Error
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,35 +30,38 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * Error Class Doc Comment
  *
  * @category Class
+ *
  * @description A container that defines the elements of error and warning messages.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class Error implements ModelInterface, ArrayAccess, \JsonSerializable
+class Error implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Error';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'category' => 'string',
         'domain' => 'string',
@@ -66,16 +71,18 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'string',
         'outputRefIds' => 'string[]',
         'parameters' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\ErrorParameter[]',
-        'subdomain' => 'string'
+        'subdomain' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'category' => null,
         'domain' => null,
@@ -85,14 +92,14 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => null,
         'outputRefIds' => null,
         'parameters' => null,
-        'subdomain' => null
+        'subdomain' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'category' => false,
         'domain' => false,
@@ -102,14 +109,14 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => false,
         'outputRefIds' => false,
         'parameters' => false,
-        'subdomain' => false
+        'subdomain' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -134,8 +141,6 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -145,7 +150,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -155,7 +160,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -164,9 +169,6 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -175,9 +177,6 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -199,7 +198,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'message',
         'outputRefIds' => 'outputRefIds',
         'parameters' => 'parameters',
-        'subdomain' => 'subdomain'
+        'subdomain' => 'subdomain',
     ];
 
     /**
@@ -216,7 +215,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'setMessage',
         'outputRefIds' => 'setOutputRefIds',
         'parameters' => 'setParameters',
-        'subdomain' => 'setSubdomain'
+        'subdomain' => 'setSubdomain',
     ];
 
     /**
@@ -233,7 +232,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'getMessage',
         'outputRefIds' => 'getOutputRefIds',
         'parameters' => 'getParameters',
-        'subdomain' => 'getSubdomain'
+        'subdomain' => 'getSubdomain',
     ];
 
     /**
@@ -277,7 +276,6 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -288,8 +286,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -305,14 +303,12 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -345,7 +341,6 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets category
      *
@@ -359,8 +354,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets category
      *
-     * @param string|null $category The category type for this error or warning. It takes an ErrorCategory object which can have one of three values:<ul><li><code>Application</code>: Indicates an exception or error occurred in the application code or at runtime. Examples include catching an exception in a service's business logic, system failures, or request errors from a dependency.</li><li><code>Business</code>: Used when your service or a dependent service refused to continue processing on the resource because of a business rule violation such as \"Seller does not ship item to Antarctica\" or \"Buyer ineligible to purchase an alcoholic item\". Business errors are not syntactical input errors.</li><li><code>Request</code>: Used when there is anything wrong with the request, such as authentication, syntactical errors, rate limiting or missing headers, bad HTTP header values, and so on.</li></ul>
-     *
+     * @param  string|null  $category  The category type for this error or warning. It takes an ErrorCategory object which can have one of three values:<ul><li><code>Application</code>: Indicates an exception or error occurred in the application code or at runtime. Examples include catching an exception in a service's business logic, system failures, or request errors from a dependency.</li><li><code>Business</code>: Used when your service or a dependent service refused to continue processing on the resource because of a business rule violation such as \"Seller does not ship item to Antarctica\" or \"Buyer ineligible to purchase an alcoholic item\". Business errors are not syntactical input errors.</li><li><code>Request</code>: Used when there is anything wrong with the request, such as authentication, syntactical errors, rate limiting or missing headers, bad HTTP header values, and so on.</li></ul>
      * @return self
      */
     public function setCategory($category)
@@ -386,8 +380,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets domain
      *
-     * @param string|null $domain Name of the domain containing the service or application.
-     *
+     * @param  string|null  $domain  Name of the domain containing the service or application.
      * @return self
      */
     public function setDomain($domain)
@@ -413,8 +406,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets errorId
      *
-     * @param int|null $errorId A positive integer that uniquely identifies the specific error condition that occurred. Your application can use error codes as identifiers in your customized error-handling algorithms.
-     *
+     * @param  int|null  $errorId  A positive integer that uniquely identifies the specific error condition that occurred. Your application can use error codes as identifiers in your customized error-handling algorithms.
      * @return self
      */
     public function setErrorId($errorId)
@@ -440,8 +432,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets inputRefIds
      *
-     * @param string[]|null $inputRefIds Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For JSON, use <i>JSONPath</i> notation.
-     *
+     * @param  string[]|null  $inputRefIds  Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For JSON, use <i>JSONPath</i> notation.
      * @return self
      */
     public function setInputRefIds($inputRefIds)
@@ -467,8 +458,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets longMessage
      *
-     * @param string|null $longMessage An expanded version of message that should be around 100-200 characters long, but is not required to be such.
-     *
+     * @param  string|null  $longMessage  An expanded version of message that should be around 100-200 characters long, but is not required to be such.
      * @return self
      */
     public function setLongMessage($longMessage)
@@ -494,8 +484,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets message
      *
-     * @param string|null $message An end user and app developer friendly device agnostic message. It explains what the error or warning is, and how to fix it (in a general sense). Its value is at most 50 characters long. If applicable, the value is localized in the end user's requested locale.
-     *
+     * @param  string|null  $message  An end user and app developer friendly device agnostic message. It explains what the error or warning is, and how to fix it (in a general sense). Its value is at most 50 characters long. If applicable, the value is localized in the end user's requested locale.
      * @return self
      */
     public function setMessage($message)
@@ -521,8 +510,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets outputRefIds
      *
-     * @param string[]|null $outputRefIds Identifies specific response elements associated with the error, if any. Path format is the same as <code>inputRefId</code>.
-     *
+     * @param  string[]|null  $outputRefIds  Identifies specific response elements associated with the error, if any. Path format is the same as <code>inputRefId</code>.
      * @return self
      */
     public function setOutputRefIds($outputRefIds)
@@ -538,7 +526,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets parameters
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\ErrorParameter[]|null
+     * @return ErrorParameter[]|null
      */
     public function getParameters()
     {
@@ -548,8 +536,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets parameters
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\ErrorParameter[]|null $parameters This optional complex field type contains a list of one or more context-specific <code>ErrorParameter</code> objects, with each item in the list entry being a parameter (or input field name) that caused an error condition. Each <code>ErrorParameter</code> object consists of two fields, a <code>name</code> and a <code>value</code>.
-     *
+     * @param  ErrorParameter[]|null  $parameters  This optional complex field type contains a list of one or more context-specific <code>ErrorParameter</code> objects, with each item in the list entry being a parameter (or input field name) that caused an error condition. Each <code>ErrorParameter</code> object consists of two fields, a <code>name</code> and a <code>value</code>.
      * @return self
      */
     public function setParameters($parameters)
@@ -575,8 +562,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subdomain
      *
-     * @param string|null $subdomain Name of the domain's subsystem or subdivision. For example, checkout is a subdomain in the buying domain.
-     *
+     * @param  string|null  $subdomain  Name of the domain's subsystem or subdivision. For example, checkout is a subdomain in the buying domain.
      * @return self
      */
     public function setSubdomain($subdomain)
@@ -588,12 +574,11 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -603,8 +588,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -616,10 +600,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -633,9 +615,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -644,15 +624,16 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -678,5 +659,3 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

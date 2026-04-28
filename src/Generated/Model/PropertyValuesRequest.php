@@ -1,12 +1,14 @@
 <?php
+
 /**
  * PropertyValuesRequest
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,73 +30,78 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * PropertyValuesRequest Class Doc Comment
  *
  * @category Class
+ *
  * @description This type defines the request fields used in the &lt;b&gt;getCompatibilityPropertyValues&lt;/b&gt; method.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class PropertyValuesRequest implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'PropertyValuesRequest';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'categoryId' => 'string',
         'propertyFilters' => '\Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]',
         'propertyName' => 'string',
-        'sortOrder' => 'string'
+        'sortOrder' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'categoryId' => null,
         'propertyFilters' => null,
         'propertyName' => null,
-        'sortOrder' => null
+        'sortOrder' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'categoryId' => false,
         'propertyFilters' => false,
         'propertyName' => false,
-        'sortOrder' => false
+        'sortOrder' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -119,8 +126,6 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -130,7 +135,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -140,7 +145,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -149,9 +154,6 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -160,9 +162,6 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -179,7 +178,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'categoryId' => 'categoryId',
         'propertyFilters' => 'propertyFilters',
         'propertyName' => 'propertyName',
-        'sortOrder' => 'sortOrder'
+        'sortOrder' => 'sortOrder',
     ];
 
     /**
@@ -191,7 +190,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'categoryId' => 'setCategoryId',
         'propertyFilters' => 'setPropertyFilters',
         'propertyName' => 'setPropertyName',
-        'sortOrder' => 'setSortOrder'
+        'sortOrder' => 'setSortOrder',
     ];
 
     /**
@@ -203,7 +202,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'categoryId' => 'getCategoryId',
         'propertyFilters' => 'getPropertyFilters',
         'propertyName' => 'getPropertyName',
-        'sortOrder' => 'getSortOrder'
+        'sortOrder' => 'getSortOrder',
     ];
 
     /**
@@ -247,7 +246,6 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -258,8 +256,8 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -270,14 +268,12 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -310,7 +306,6 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets categoryId
      *
@@ -324,8 +319,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The unique identifier of the eBay leaf category for which to retrieve compatibility property values. This category must be a valid eBay category on the specified eBay marketplace, and the category must support parts compatibility.<br><br>Use the <a href=\"/api-docs/sell/metadata/resources/marketplace/methods/getAutomotivePartsCompatibilityPolicies\" target=\"_blank \">getAutomotivePartsCompatibilityPolicies</a> method to retrieve a list of categories that support parts compatibility.
-     *
+     * @param  string|null  $categoryId  The unique identifier of the eBay leaf category for which to retrieve compatibility property values. This category must be a valid eBay category on the specified eBay marketplace, and the category must support parts compatibility.<br><br>Use the <a href=\"/api-docs/sell/metadata/resources/marketplace/methods/getAutomotivePartsCompatibilityPolicies\" target=\"_blank \">getAutomotivePartsCompatibilityPolicies</a> method to retrieve a list of categories that support parts compatibility.
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -341,7 +335,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets propertyFilters
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null
+     * @return PropertyFilterInner[]|null
      */
     public function getPropertyFilters()
     {
@@ -351,8 +345,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets propertyFilters
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner[]|null $propertyFilters This array can be used to specify the compatibility properties used limit the result set. Only values associated with the specified name-value pairs will be returned in the response.<br><br>For example, if the <b>propertyName</b> is set to <code>Make</code> and the <b>propertyValue</b> is set to <code>Honda</code>, only compatible Honda vehicles will be returned.
-     *
+     * @param  PropertyFilterInner[]|null  $propertyFilters  This array can be used to specify the compatibility properties used limit the result set. Only values associated with the specified name-value pairs will be returned in the response.<br><br>For example, if the <b>propertyName</b> is set to <code>Make</code> and the <b>propertyValue</b> is set to <code>Honda</code>, only compatible Honda vehicles will be returned.
      * @return self
      */
     public function setPropertyFilters($propertyFilters)
@@ -378,8 +371,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets propertyName
      *
-     * @param string|null $propertyName This field specifies the name of the property for which to retrieve associated property values.<br><br>For example, typical vehicle property names are 'Make', 'Model', 'Year', 'Engine', and 'Trim', but will vary based on the eBay marketplace and the eBay category. Use the <a href=\"/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames\" target=\"_blank \">getCompatibilityPropertyNames</a> method to retrieve valid property names for a specified category.
-     *
+     * @param  string|null  $propertyName  This field specifies the name of the property for which to retrieve associated property values.<br><br>For example, typical vehicle property names are 'Make', 'Model', 'Year', 'Engine', and 'Trim', but will vary based on the eBay marketplace and the eBay category. Use the <a href=\"/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames\" target=\"_blank \">getCompatibilityPropertyNames</a> method to retrieve valid property names for a specified category.
      * @return self
      */
     public function setPropertyName($propertyName)
@@ -405,8 +397,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets sortOrder
      *
-     * @param string|null $sortOrder This field specifies the sort order for the property values in the result set.<br><br><b>Valid values:</b><ul><li><code>Ascending</code></li><li>Descending</li></ul><span class=\"tablenote\"><b>Note:</b> If no search order is specified, values are sorted in ascending order.</span>
-     *
+     * @param  string|null  $sortOrder  This field specifies the sort order for the property values in the result set.<br><br><b>Valid values:</b><ul><li><code>Ascending</code></li><li>Descending</li></ul><span class=\"tablenote\"><b>Note:</b> If no search order is specified, values are sorted in ascending order.</span>
      * @return self
      */
     public function setSortOrder($sortOrder)
@@ -418,12 +409,11 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -433,8 +423,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -446,10 +435,8 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -463,9 +450,7 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -474,15 +459,16 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -508,5 +494,3 @@ class PropertyValuesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

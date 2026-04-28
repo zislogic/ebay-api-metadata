@@ -1,12 +1,14 @@
 <?php
+
 /**
  * MotorsListingPolicy
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,34 +30,36 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * MotorsListingPolicy Class Doc Comment
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
+class MotorsListingPolicy implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'MotorsListingPolicy';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'categoryId' => 'string',
         'categoryTreeId' => 'string',
@@ -104,16 +108,18 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => 'bool',
         'specialitySubscription' => 'string',
         'vinSupported' => 'bool',
-        'vrmSupported' => 'bool'
+        'vrmSupported' => 'bool',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'categoryId' => null,
         'categoryTreeId' => null,
@@ -162,14 +168,14 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => null,
         'specialitySubscription' => null,
         'vinSupported' => null,
-        'vrmSupported' => null
+        'vrmSupported' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'categoryId' => false,
         'categoryTreeId' => false,
@@ -218,14 +224,14 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => false,
         'specialitySubscription' => false,
         'vinSupported' => false,
-        'vrmSupported' => false
+        'vrmSupported' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -250,8 +256,6 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -261,7 +265,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -271,7 +275,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -280,9 +284,6 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -291,9 +292,6 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -354,7 +352,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => 'sellerProvidedTitleSupported',
         'specialitySubscription' => 'specialitySubscription',
         'vinSupported' => 'vinSupported',
-        'vrmSupported' => 'vrmSupported'
+        'vrmSupported' => 'vrmSupported',
     ];
 
     /**
@@ -410,7 +408,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => 'setSellerProvidedTitleSupported',
         'specialitySubscription' => 'setSpecialitySubscription',
         'vinSupported' => 'setVinSupported',
-        'vrmSupported' => 'setVrmSupported'
+        'vrmSupported' => 'setVrmSupported',
     ];
 
     /**
@@ -466,7 +464,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         'sellerProvidedTitleSupported' => 'getSellerProvidedTitleSupported',
         'specialitySubscription' => 'getSpecialitySubscription',
         'vinSupported' => 'getVinSupported',
-        'vrmSupported' => 'getVrmSupported'
+        'vrmSupported' => 'getVrmSupported',
     ];
 
     /**
@@ -510,7 +508,6 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -521,8 +518,8 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -577,14 +574,12 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -617,7 +612,6 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets categoryId
      *
@@ -631,8 +625,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets categoryId
      *
-     * @param string|null $categoryId The unique identifier of the eBay leaf category for which metadata is being returned.
-     *
+     * @param  string|null  $categoryId  The unique identifier of the eBay leaf category for which metadata is being returned.
      * @return self
      */
     public function setCategoryId($categoryId)
@@ -658,8 +651,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets categoryTreeId
      *
-     * @param string|null $categoryTreeId The unique identifier of the category tree.
-     *
+     * @param  string|null  $categoryTreeId  The unique identifier of the category tree.
      * @return self
      */
     public function setCategoryTreeId($categoryTreeId)
@@ -685,8 +677,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets depositSupported
      *
-     * @param bool|null $depositSupported This field is returned as <code>true</code> if the corresponding category supports the use of a deposit/down payment on a motor vehicle listing. In an AddItem call, the seller can configure a down payment for a motor vehicle listing using the PaymentDetails container.
-     *
+     * @param  bool|null  $depositSupported  This field is returned as <code>true</code> if the corresponding category supports the use of a deposit/down payment on a motor vehicle listing. In an AddItem call, the seller can configure a down payment for a motor vehicle listing using the PaymentDetails container.
      * @return self
      */
     public function setDepositSupported($depositSupported)
@@ -712,8 +703,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProAdFormatEnabled
      *
-     * @param string|null $ebayMotorsProAdFormatEnabled Indicates whether or not eBay Motors Pro sellers can use classified ads in this category to sell their vehicles. This element is applicable for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:AdFormatEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $ebayMotorsProAdFormatEnabled  Indicates whether or not eBay Motors Pro sellers can use classified ads in this category to sell their vehicles. This element is applicable for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:AdFormatEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setEbayMotorsProAdFormatEnabled($ebayMotorsProAdFormatEnabled)
@@ -739,8 +729,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProAutoAcceptEnabled
      *
-     * @param bool|null $ebayMotorsProAutoAcceptEnabled Indicates whether or not the category supports the Best Offer Auto Accept feature for eBay Motors Pro listings. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProAutoAcceptEnabled  Indicates whether or not the category supports the Best Offer Auto Accept feature for eBay Motors Pro listings. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProAutoAcceptEnabled($ebayMotorsProAutoAcceptEnabled)
@@ -766,8 +755,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProAutoDeclineEnabled
      *
-     * @param bool|null $ebayMotorsProAutoDeclineEnabled Indicates whether or not the category allows auto-decline for Best Offers for eBay Motors Classified Ad listings. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProAutoDeclineEnabled  Indicates whether or not the category allows auto-decline for Best Offers for eBay Motors Classified Ad listings. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProAutoDeclineEnabled($ebayMotorsProAutoDeclineEnabled)
@@ -793,8 +781,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProBestOfferEnabled
      *
-     * @param string|null $ebayMotorsProBestOfferEnabled This enumerated value indicates whether or not Best Offer features are supported for eBay Motors Classified Ad listings in this category. This element is for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdBestOfferEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $ebayMotorsProBestOfferEnabled  This enumerated value indicates whether or not Best Offer features are supported for eBay Motors Classified Ad listings in this category. This element is for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdBestOfferEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setEbayMotorsProBestOfferEnabled($ebayMotorsProBestOfferEnabled)
@@ -820,8 +807,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProCompanyNameEnabled
      *
-     * @param bool|null $ebayMotorsProCompanyNameEnabled Indicates whether this category supports including the company name in the seller's contact information. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProCompanyNameEnabled  Indicates whether this category supports including the company name in the seller's contact information. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProCompanyNameEnabled($ebayMotorsProCompanyNameEnabled)
@@ -847,8 +833,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProContactByAddressEnabled
      *
-     * @param bool|null $ebayMotorsProContactByAddressEnabled Indicates whether this category supports including the address in the seller's contact information. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProContactByAddressEnabled  Indicates whether this category supports including the address in the seller's contact information. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProContactByAddressEnabled($ebayMotorsProContactByAddressEnabled)
@@ -874,8 +859,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProContactByEmailEnabled
      *
-     * @param bool|null $ebayMotorsProContactByEmailEnabled Indicates whether this category supports including an email address in the seller's contact information. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProContactByEmailEnabled  Indicates whether this category supports including an email address in the seller's contact information. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProContactByEmailEnabled($ebayMotorsProContactByEmailEnabled)
@@ -901,8 +885,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProContactByPhoneEnabled
      *
-     * @param bool|null $ebayMotorsProContactByPhoneEnabled Indicates whether this category supports including the telephone in the seller's contact information. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProContactByPhoneEnabled  Indicates whether this category supports including the telephone in the seller's contact information. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProContactByPhoneEnabled($ebayMotorsProContactByPhoneEnabled)
@@ -928,8 +911,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProCounterOfferEnabled
      *
-     * @param bool|null $ebayMotorsProCounterOfferEnabled Indicates whether counter offers are allowed on Best Offers for this category in an eBay Motors Classified Ad listing. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProCounterOfferEnabled  Indicates whether counter offers are allowed on Best Offers for this category in an eBay Motors Classified Ad listing. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProCounterOfferEnabled($ebayMotorsProCounterOfferEnabled)
@@ -955,8 +937,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProPaymentMethodCheckOutEnabled
      *
-     * @param string|null $ebayMotorsProPaymentMethodCheckOutEnabled This enumerated value indicates whether this category supports that the payment method should be displayed to the user for this category in an eBay Motors Classified Ad listing. Even if enabled, checkout may or may not be enabled. This element is for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdPaymentMethodEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $ebayMotorsProPaymentMethodCheckOutEnabled  This enumerated value indicates whether this category supports that the payment method should be displayed to the user for this category in an eBay Motors Classified Ad listing. Even if enabled, checkout may or may not be enabled. This element is for eBay Motors Pro users. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdPaymentMethodEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setEbayMotorsProPaymentMethodCheckOutEnabled($ebayMotorsProPaymentMethodCheckOutEnabled)
@@ -982,8 +963,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProPhoneCount
      *
-     * @param int|null $ebayMotorsProPhoneCount Indicates the number of phone numbers that can be included through contact information for this category. This element is for eBay Motors Pro users.
-     *
+     * @param  int|null  $ebayMotorsProPhoneCount  Indicates the number of phone numbers that can be included through contact information for this category. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProPhoneCount($ebayMotorsProPhoneCount)
@@ -1009,8 +989,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProSellerContactDetailsEnabled
      *
-     * @param bool|null $ebayMotorsProSellerContactDetailsEnabled Indicates whether this category allows seller-level contact information for eBay Motors Classified Ad listings. A value of true means seller-level contact information is available for Classified Ad listings. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProSellerContactDetailsEnabled  Indicates whether this category allows seller-level contact information for eBay Motors Classified Ad listings. A value of true means seller-level contact information is available for Classified Ad listings. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProSellerContactDetailsEnabled($ebayMotorsProSellerContactDetailsEnabled)
@@ -1036,8 +1015,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProShippingMethodEnabled
      *
-     * @param bool|null $ebayMotorsProShippingMethodEnabled Indicates if shipping options should be displayed to the user for this category in an eBay Motors Classified Ad listing. This element is for eBay Motors Pro users.
-     *
+     * @param  bool|null  $ebayMotorsProShippingMethodEnabled  Indicates if shipping options should be displayed to the user for this category in an eBay Motors Classified Ad listing. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProShippingMethodEnabled($ebayMotorsProShippingMethodEnabled)
@@ -1063,8 +1041,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ebayMotorsProStreetCount
      *
-     * @param int|null $ebayMotorsProStreetCount This field indicates the number of street addresses allowed in contact information for this category. This element is for eBay Motors Pro users.
-     *
+     * @param  int|null  $ebayMotorsProStreetCount  This field indicates the number of street addresses allowed in contact information for this category. This element is for eBay Motors Pro users.
      * @return self
      */
     public function setEbayMotorsProStreetCount($ebayMotorsProStreetCount)
@@ -1090,8 +1067,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets epidSupported
      *
-     * @param bool|null $epidSupported If returned as <code>true</code>, this indicates the category supports the use of an eBay Product ID (e.g. ePID) to identify which motorcycles and/or scooters are compatible with a motor vehicle part or accessory. ePIDs can only be used to identify motorcycles and scooters on the Germany and UK sites.
-     *
+     * @param  bool|null  $epidSupported  If returned as <code>true</code>, this indicates the category supports the use of an eBay Product ID (e.g. ePID) to identify which motorcycles and/or scooters are compatible with a motor vehicle part or accessory. ePIDs can only be used to identify motorcycles and scooters on the Germany and UK sites.
      * @return self
      */
     public function setEpidSupported($epidSupported)
@@ -1117,8 +1093,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets kTypeSupported
      *
-     * @param bool|null $kTypeSupported This field indicates whether or not the category supports the use of a K type to identify the cars and trucks compatible with a motor vehicle part or accessory. Only the AU, DE, ES, FR, IT, and UK marketplaces support the use of K types. See <a href=\"/api-docs/user-guides/static/trading-user-guide/manually-specify-compatibility.html#ktype\" target=\"_blank\">Compatibility by K type</a> for more information
-     *
+     * @param  bool|null  $kTypeSupported  This field indicates whether or not the category supports the use of a K type to identify the cars and trucks compatible with a motor vehicle part or accessory. Only the AU, DE, ES, FR, IT, and UK marketplaces support the use of K types. See <a href=\"/api-docs/user-guides/static/trading-user-guide/manually-specify-compatibility.html#ktype\" target=\"_blank\">Compatibility by K type</a> for more information
      * @return self
      */
     public function setKTypeSupported($kTypeSupported)
@@ -1134,7 +1109,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets localListingDistances
      *
-     * @return \Zislogic\Ebay\Api\Metadata\Generated\Model\LocalListingDistance[]|null
+     * @return LocalListingDistance[]|null
      */
     public function getLocalListingDistances()
     {
@@ -1144,8 +1119,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localListingDistances
      *
-     * @param \Zislogic\Ebay\Api\Metadata\Generated\Model\LocalListingDistance[]|null $localListingDistances This array shows the supported distances (in miles) for different types of Local Market subscription types in this category. Motor vehicle listings will be shown to buyers located within these proximities of the vehicle's location.
-     *
+     * @param  LocalListingDistance[]|null  $localListingDistances  This array shows the supported distances (in miles) for different types of Local Market subscription types in this category. Motor vehicle listings will be shown to buyers located within these proximities of the vehicle's location.
      * @return self
      */
     public function setLocalListingDistances($localListingDistances)
@@ -1171,8 +1145,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketAdFormatEnabled
      *
-     * @param string|null $localMarketAdFormatEnabled Specifies whether this category supports Motor Local Market Classified Ad listings. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:AdFormatEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $localMarketAdFormatEnabled  Specifies whether this category supports Motor Local Market Classified Ad listings. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:AdFormatEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setLocalMarketAdFormatEnabled($localMarketAdFormatEnabled)
@@ -1198,8 +1171,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketAutoAcceptEnabled
      *
-     * @param bool|null $localMarketAutoAcceptEnabled Specifies whether this category supports auto-accept for Best Offers for Motors Local Market Classified Ads.
-     *
+     * @param  bool|null  $localMarketAutoAcceptEnabled  Specifies whether this category supports auto-accept for Best Offers for Motors Local Market Classified Ads.
      * @return self
      */
     public function setLocalMarketAutoAcceptEnabled($localMarketAutoAcceptEnabled)
@@ -1225,8 +1197,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketAutoDeclineEnabled
      *
-     * @param bool|null $localMarketAutoDeclineEnabled Specifies whether this category supports auto-decline for Best Offers for Motors Local Market Classified Ads.
-     *
+     * @param  bool|null  $localMarketAutoDeclineEnabled  Specifies whether this category supports auto-decline for Best Offers for Motors Local Market Classified Ads.
      * @return self
      */
     public function setLocalMarketAutoDeclineEnabled($localMarketAutoDeclineEnabled)
@@ -1252,8 +1223,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketBestOfferEnabled
      *
-     * @param string|null $localMarketBestOfferEnabled Indicates if Best Offer is enabled/required for Motors Local Market Classified Ad listings in this category.  For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdBestOfferEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $localMarketBestOfferEnabled  Indicates if Best Offer is enabled/required for Motors Local Market Classified Ad listings in this category.  For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdBestOfferEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setLocalMarketBestOfferEnabled($localMarketBestOfferEnabled)
@@ -1279,8 +1249,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketCompanyNameEnabled
      *
-     * @param bool|null $localMarketCompanyNameEnabled Indicates whether the category supports the seller's company name being specified when using Motors Local Market classified ads.
-     *
+     * @param  bool|null  $localMarketCompanyNameEnabled  Indicates whether the category supports the seller's company name being specified when using Motors Local Market classified ads.
      * @return self
      */
     public function setLocalMarketCompanyNameEnabled($localMarketCompanyNameEnabled)
@@ -1306,8 +1275,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketContactByAddressEnabled
      *
-     * @param bool|null $localMarketContactByAddressEnabled Indicates whether this category supports including the address in the seller's contact information.
-     *
+     * @param  bool|null  $localMarketContactByAddressEnabled  Indicates whether this category supports including the address in the seller's contact information.
      * @return self
      */
     public function setLocalMarketContactByAddressEnabled($localMarketContactByAddressEnabled)
@@ -1333,8 +1301,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketContactByEmailEnabled
      *
-     * @param bool|null $localMarketContactByEmailEnabled Indicates whether the category supports including an email address in the seller's contact information.
-     *
+     * @param  bool|null  $localMarketContactByEmailEnabled  Indicates whether the category supports including an email address in the seller's contact information.
      * @return self
      */
     public function setLocalMarketContactByEmailEnabled($localMarketContactByEmailEnabled)
@@ -1360,8 +1327,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketContactByPhoneEnabled
      *
-     * @param bool|null $localMarketContactByPhoneEnabled Indicates whether this category supports including the telephone in the seller's contact information.
-     *
+     * @param  bool|null  $localMarketContactByPhoneEnabled  Indicates whether this category supports including the telephone in the seller's contact information.
      * @return self
      */
     public function setLocalMarketContactByPhoneEnabled($localMarketContactByPhoneEnabled)
@@ -1387,8 +1353,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketCounterOfferEnabled
      *
-     * @param bool|null $localMarketCounterOfferEnabled Indicates whether counter offers are allowed on Best Offers for this category for Motors Local Market Classified Ad listings.
-     *
+     * @param  bool|null  $localMarketCounterOfferEnabled  Indicates whether counter offers are allowed on Best Offers for this category for Motors Local Market Classified Ad listings.
      * @return self
      */
     public function setLocalMarketCounterOfferEnabled($localMarketCounterOfferEnabled)
@@ -1414,8 +1379,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketNonSubscription
      *
-     * @param bool|null $localMarketNonSubscription Indicates whether the category supports a seller creating a Motors Local Market listing without a subscription. This feature is only available to licensed vehicle dealers.
-     *
+     * @param  bool|null  $localMarketNonSubscription  Indicates whether the category supports a seller creating a Motors Local Market listing without a subscription. This feature is only available to licensed vehicle dealers.
      * @return self
      */
     public function setLocalMarketNonSubscription($localMarketNonSubscription)
@@ -1441,8 +1405,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketPaymentMethodCheckOutEnabled
      *
-     * @param string|null $localMarketPaymentMethodCheckOutEnabled Indicates if the payment method should be displayed to the user for this category in an Motors Local Market Classified Ad listing. Even if enabled, checkout may or may not be enabled. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdPaymentMethodEnabledEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $localMarketPaymentMethodCheckOutEnabled  Indicates if the payment method should be displayed to the user for this category in an Motors Local Market Classified Ad listing. Even if enabled, checkout may or may not be enabled. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:ClassifiedAdPaymentMethodEnabledEnum'>eBay API documentation</a>
      * @return self
      */
     public function setLocalMarketPaymentMethodCheckOutEnabled($localMarketPaymentMethodCheckOutEnabled)
@@ -1468,8 +1431,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketPhoneCount
      *
-     * @param int|null $localMarketPhoneCount Indicates the number of phone numbers that can be included through contact information for this category.
-     *
+     * @param  int|null  $localMarketPhoneCount  Indicates the number of phone numbers that can be included through contact information for this category.
      * @return self
      */
     public function setLocalMarketPhoneCount($localMarketPhoneCount)
@@ -1495,8 +1457,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketPremiumSubscription
      *
-     * @param bool|null $localMarketPremiumSubscription Indicates whether the category supports the Premium level subscription Motors Local Market listings. This feature is only available to licensed vehicle dealers.
-     *
+     * @param  bool|null  $localMarketPremiumSubscription  Indicates whether the category supports the Premium level subscription Motors Local Market listings. This feature is only available to licensed vehicle dealers.
      * @return self
      */
     public function setLocalMarketPremiumSubscription($localMarketPremiumSubscription)
@@ -1522,8 +1483,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketRegularSubscription
      *
-     * @param bool|null $localMarketRegularSubscription Indicates whether the category supports the Regular level subscription to Motors Local Market listings. This feature is only available to licensed vehicle dealers.
-     *
+     * @param  bool|null  $localMarketRegularSubscription  Indicates whether the category supports the Regular level subscription to Motors Local Market listings. This feature is only available to licensed vehicle dealers.
      * @return self
      */
     public function setLocalMarketRegularSubscription($localMarketRegularSubscription)
@@ -1549,8 +1509,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketSellerContactDetailsEnabled
      *
-     * @param bool|null $localMarketSellerContactDetailsEnabled Specifies the whether this category allows seller-level contact information for Motors Local Market Classified Ad listings.
-     *
+     * @param  bool|null  $localMarketSellerContactDetailsEnabled  Specifies the whether this category allows seller-level contact information for Motors Local Market Classified Ad listings.
      * @return self
      */
     public function setLocalMarketSellerContactDetailsEnabled($localMarketSellerContactDetailsEnabled)
@@ -1576,8 +1535,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketShippingMethodEnabled
      *
-     * @param bool|null $localMarketShippingMethodEnabled Indicates if shipping methods should be displayed to the user for this category in an Motors Local Market Classified Ad listing. Even if enabled, checkout may or may not be enabled.
-     *
+     * @param  bool|null  $localMarketShippingMethodEnabled  Indicates if shipping methods should be displayed to the user for this category in an Motors Local Market Classified Ad listing. Even if enabled, checkout may or may not be enabled.
      * @return self
      */
     public function setLocalMarketShippingMethodEnabled($localMarketShippingMethodEnabled)
@@ -1603,8 +1561,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketSpecialitySubscription
      *
-     * @param bool|null $localMarketSpecialitySubscription Indicates whether the category supports the Speciality level subscription to Motors Local Market listings. This feature is only available to licensed vehicle dealers.
-     *
+     * @param  bool|null  $localMarketSpecialitySubscription  Indicates whether the category supports the Speciality level subscription to Motors Local Market listings. This feature is only available to licensed vehicle dealers.
      * @return self
      */
     public function setLocalMarketSpecialitySubscription($localMarketSpecialitySubscription)
@@ -1630,8 +1587,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets localMarketStreetCount
      *
-     * @param int|null $localMarketStreetCount Indicates which address option is enabled for the seller's contact information.
-     *
+     * @param  int|null  $localMarketStreetCount  Indicates which address option is enabled for the seller's contact information.
      * @return self
      */
     public function setLocalMarketStreetCount($localMarketStreetCount)
@@ -1657,8 +1613,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets maxGranularFitmentCount
      *
-     * @param int|null $maxGranularFitmentCount Indicates the maximum number of compatible applications allowed per item when adding or revising items with compatibilities provided at the most detailed granularity. For example, in Car and Truck Parts on the US site, the most granular application would include Year, Make, Model, Trim, and Engine.
-     *
+     * @param  int|null  $maxGranularFitmentCount  Indicates the maximum number of compatible applications allowed per item when adding or revising items with compatibilities provided at the most detailed granularity. For example, in Car and Truck Parts on the US site, the most granular application would include Year, Make, Model, Trim, and Engine.
      * @return self
      */
     public function setMaxGranularFitmentCount($maxGranularFitmentCount)
@@ -1684,8 +1639,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets maxItemCompatibility
      *
-     * @param int|null $maxItemCompatibility Indicates the maximum number of compatible applications allowed per item when adding or revising items. This is relevant for specifying parts compatibility by application manually only. See <a href=\"/api-docs/user-guides/static/trading-user-guide/manually-specify-compatibility.html\" target=\"_blank\">Specify parts compatibility manually</a> and <a href=\"/api-docs/sell/static/inventory/managing-product-compatibility.html\" target=\"_blank\">Managing product compatibility</a> for more information.
-     *
+     * @param  int|null  $maxItemCompatibility  Indicates the maximum number of compatible applications allowed per item when adding or revising items. This is relevant for specifying parts compatibility by application manually only. See <a href=\"/api-docs/user-guides/static/trading-user-guide/manually-specify-compatibility.html\" target=\"_blank\">Specify parts compatibility manually</a> and <a href=\"/api-docs/sell/static/inventory/managing-product-compatibility.html\" target=\"_blank\">Managing product compatibility</a> for more information.
      * @return self
      */
     public function setMaxItemCompatibility($maxItemCompatibility)
@@ -1711,8 +1665,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets minItemCompatibility
      *
-     * @param int|null $minItemCompatibility Indicates the minimum number of required compatible applications for listing items. A value of <code>0</code> indicates it is not mandatory to specify parts compatibilities when listing.
-     *
+     * @param  int|null  $minItemCompatibility  Indicates the minimum number of required compatible applications for listing items. A value of <code>0</code> indicates it is not mandatory to specify parts compatibilities when listing.
      * @return self
      */
     public function setMinItemCompatibility($minItemCompatibility)
@@ -1738,8 +1691,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets nonSubscription
      *
-     * @param string|null $nonSubscription The value in this field indicates whether the category supports Motors Local Market listings if the seller does not have a vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $nonSubscription  The value in this field indicates whether the category supports Motors Local Market listings if the seller does not have a vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
      * @return self
      */
     public function setNonSubscription($nonSubscription)
@@ -1765,8 +1717,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets premiumSubscription
      *
-     * @param string|null $premiumSubscription The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Premium vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $premiumSubscription  The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Premium vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
      * @return self
      */
     public function setPremiumSubscription($premiumSubscription)
@@ -1792,8 +1743,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets regularSubscription
      *
-     * @param string|null $regularSubscription The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Regular vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $regularSubscription  The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Regular vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
      * @return self
      */
     public function setRegularSubscription($regularSubscription)
@@ -1819,8 +1769,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets sellerProvidedTitleSupported
      *
-     * @param bool|null $sellerProvidedTitleSupported This field is returned as <code>true</code> if the corresponding category supports the use of a seller-provided title for a motor vehicle listing on the US or Canada Motors marketplaces. A seller-provided title is a descriptive title, given by the seller, that appears below eBay's pre-filled listing title for the motor vehicle. Visually, the seller-provided title is similar to a subtitle on other types of eBay listings (non-vehicle). A seller-provided title can assist in helping buyers discover the vehicle.
-     *
+     * @param  bool|null  $sellerProvidedTitleSupported  This field is returned as <code>true</code> if the corresponding category supports the use of a seller-provided title for a motor vehicle listing on the US or Canada Motors marketplaces. A seller-provided title is a descriptive title, given by the seller, that appears below eBay's pre-filled listing title for the motor vehicle. Visually, the seller-provided title is similar to a subtitle on other types of eBay listings (non-vehicle). A seller-provided title can assist in helping buyers discover the vehicle.
      * @return self
      */
     public function setSellerProvidedTitleSupported($sellerProvidedTitleSupported)
@@ -1846,8 +1795,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets specialitySubscription
      *
-     * @param string|null $specialitySubscription The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Specialty vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
-     *
+     * @param  string|null  $specialitySubscription  The value in this field indicates whether the category supports Motors Local Market listings if the seller has a Specialty vehicle subscription. For implementation help, refer to <a href='https://developer.ebay.com/api-docs/sell/metadata/types/sel:GeographicExposureEnum'>eBay API documentation</a>
      * @return self
      */
     public function setSpecialitySubscription($specialitySubscription)
@@ -1873,8 +1821,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets vinSupported
      *
-     * @param bool|null $vinSupported Indicates if Vehicle Identification Number is supported.
-     *
+     * @param  bool|null  $vinSupported  Indicates if Vehicle Identification Number is supported.
      * @return self
      */
     public function setVinSupported($vinSupported)
@@ -1900,8 +1847,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets vrmSupported
      *
-     * @param bool|null $vrmSupported Indicates if Vehicle Registration Mark is supported.
-     *
+     * @param  bool|null  $vrmSupported  Indicates if Vehicle Registration Mark is supported.
      * @return self
      */
     public function setVrmSupported($vrmSupported)
@@ -1913,12 +1859,11 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -1928,8 +1873,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -1941,10 +1885,8 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -1958,9 +1900,7 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -1969,15 +1909,16 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -2003,5 +1944,3 @@ class MotorsListingPolicy implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

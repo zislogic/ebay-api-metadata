@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Models\EbayItemConditionPolicy;
 use Zislogic\Ebay\Api\Metadata\Models\EbayListingStructurePolicy;
 use Zislogic\Ebay\Api\Metadata\Models\EbayNegotiatedPricePolicy;
 use Zislogic\Ebay\Api\Metadata\Models\EbayReturnPolicy;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class SyncMetadataCommand extends Command
 {
     use HandlesEbayApiErrors;
+
     /** @var string */
     protected $signature = 'ebay:sync-metadata
         {marketplace_id : eBay marketplace ID (e.g. EBAY_US, EBAY_DE)}
@@ -48,7 +49,7 @@ final class SyncMetadataCommand extends Command
             $this->syncPolicy($client, $marketplaceId, $policy, self::POLICY_METHODS[$policy]);
         } else {
             $this->error("Unknown policy type: {$policy}");
-            $this->line('Available: ' . implode(', ', array_keys(self::POLICY_METHODS)));
+            $this->line('Available: '.implode(', ', array_keys(self::POLICY_METHODS)));
 
             return self::FAILURE;
         }

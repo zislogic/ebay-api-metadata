@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PaginationInput;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductIdentifier;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponseCompatibilityDetails;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner;
 use Zislogic\Ebay\Api\Metadata\Models\EbayProductCompatibility;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class CompatibilityProductCommand extends Command
 {
@@ -71,7 +73,7 @@ final class CompatibilityProductCommand extends Command
         $this->info("Fetching product compatibilities for {$identifierType}={$identifierValue} on {$marketplace}...");
 
         // Build product identifier
-        $productIdentifier = new ProductIdentifier();
+        $productIdentifier = new ProductIdentifier;
         match ($identifierType) {
             'ean' => $productIdentifier->setEan($identifierValue),
             'upc' => $productIdentifier->setUpc($identifierValue),
@@ -87,7 +89,7 @@ final class CompatibilityProductCommand extends Command
             $filterData = [];
 
             if ($filterMake !== null && $filterMake !== '') {
-                $filter = new PropertyFilterInner();
+                $filter = new PropertyFilterInner;
                 $filter->setPropertyName('Make');
                 $filter->setPropertyValue($filterMake);
                 $filters[] = $filter;
@@ -95,7 +97,7 @@ final class CompatibilityProductCommand extends Command
             }
 
             if ($filterYear !== null && $filterYear !== '') {
-                $filter = new PropertyFilterInner();
+                $filter = new PropertyFilterInner;
                 $filter->setPropertyName('Year');
                 $filter->setPropertyValue($filterYear);
                 $filters[] = $filter;
@@ -109,7 +111,7 @@ final class CompatibilityProductCommand extends Command
         $apiTotal = null;
 
         do {
-            $request = new ProductRequest();
+            $request = new ProductRequest;
             $request->setProductIdentifier($productIdentifier);
             $request->setDataset([$dataset]);
 
@@ -117,12 +119,12 @@ final class CompatibilityProductCommand extends Command
                 $request->setApplicationPropertyFilters($filters);
             }
 
-            $pagination = new PaginationInput();
+            $pagination = new PaginationInput;
             $pagination->setLimit($limit);
             $pagination->setOffset($offset);
             $request->setPaginationInput($pagination);
 
-            /** @var \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponse $response */
+            /** @var ProductResponse $response */
             $response = $this->callWithRetry(
                 fn () => $client->compatibilities()->getProductCompatibilities($marketplace, $request),
             );
@@ -181,7 +183,7 @@ final class CompatibilityProductCommand extends Command
      * @return array<string, string>
      */
     private function extractProductDetails(
-        \Zislogic\Ebay\Api\Metadata\Generated\Model\ProductResponseCompatibilityDetails $detail,
+        ProductResponseCompatibilityDetails $detail,
     ): array {
         $result = [];
         $properties = $detail->getProductDetails() ?? [];

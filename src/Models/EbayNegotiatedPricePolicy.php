@@ -6,6 +6,7 @@ namespace Zislogic\Ebay\Api\Metadata\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -15,9 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $best_offer_auto_accept_enabled
  * @property bool $best_offer_auto_decline_enabled
  * @property bool $best_offer_counter_enabled
- * @property \Illuminate\Support\Carbon $synced_at
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon $synced_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 final class EbayNegotiatedPricePolicy extends Model
 {
@@ -47,7 +48,7 @@ final class EbayNegotiatedPricePolicy extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForMarketplace(Builder $query, string $marketplaceId): Builder
@@ -56,7 +57,7 @@ final class EbayNegotiatedPricePolicy extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForCategory(Builder $query, string $categoryId): Builder

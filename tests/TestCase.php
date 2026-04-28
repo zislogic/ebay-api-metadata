@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Tests;
 
 use Orchestra\Testbench\TestCase as Orchestra;
-use Zislogic\Ebay\Connector\EbayConnectorServiceProvider;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataServiceProvider;
+use Zislogic\Ebay\Connector\EbayConnectorServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
@@ -14,7 +14,7 @@ abstract class TestCase extends Orchestra
     {
         parent::setUp();
 
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
     }
 
     /**

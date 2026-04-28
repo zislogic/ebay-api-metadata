@@ -6,6 +6,7 @@ namespace Zislogic\Ebay\Api\Metadata\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -13,8 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $category_id
  * @property array<int, array<string, mixed>> $specs_json
  * @property array<int, array<string, mixed>> $compatibility_details_json
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 final class EbayCompatibilityBySpecification extends Model
 {
@@ -39,7 +40,7 @@ final class EbayCompatibilityBySpecification extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForMarketplace(Builder $query, string $marketplace): Builder
@@ -48,7 +49,7 @@ final class EbayCompatibilityBySpecification extends Model
     }
 
     /**
-     * @param Builder<self> $query
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeForCategory(Builder $query, string $categoryId): Builder

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Api\Metadata\Commands;
 
 use Illuminate\Console\Command;
-use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 use Zislogic\Ebay\Api\Metadata\EbayMetadataClient;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyFilterInner;
 use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesRequest;
+use Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse;
 use Zislogic\Ebay\Api\Metadata\Models\EbayCompatibilityPropertyValue;
+use Zislogic\Ebay\Connector\Concerns\HandlesEbayApiErrors;
 
 final class CompatibilityPropertyValuesCommand extends Command
 {
@@ -38,7 +39,7 @@ final class CompatibilityPropertyValuesCommand extends Command
 
         $this->info("Fetching values for '{$propertyName}' in category {$categoryId} on {$marketplace}...");
 
-        $request = new PropertyValuesRequest();
+        $request = new PropertyValuesRequest;
         $request->setCategoryId($categoryId);
         $request->setPropertyName($propertyName);
 
@@ -52,7 +53,7 @@ final class CompatibilityPropertyValuesCommand extends Command
 
             $filters = [];
             foreach ($parsed as $name => $value) {
-                $filter = new PropertyFilterInner();
+                $filter = new PropertyFilterInner;
                 $filter->setPropertyName($name);
                 $filter->setPropertyValue($value);
                 $filters[] = $filter;
@@ -60,7 +61,7 @@ final class CompatibilityPropertyValuesCommand extends Command
             $request->setPropertyFilters($filters);
         }
 
-        /** @var \Zislogic\Ebay\Api\Metadata\Generated\Model\PropertyValuesResponse $response */
+        /** @var PropertyValuesResponse $response */
         $response = $this->callWithRetry(
             fn () => $client->compatibilities()->getCompatibilityPropertyValues($marketplace, $request),
         );

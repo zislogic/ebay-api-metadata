@@ -1,12 +1,14 @@
 <?php
+
 /**
  * ProductIdentifier
  *
  * PHP version 8.1
  *
  * @category Class
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
  */
 
@@ -28,76 +30,81 @@
 
 namespace Zislogic\Ebay\Api\Metadata\Generated\Model;
 
-use \ArrayAccess;
-use \Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
+use ArrayAccess;
+use Zislogic\Ebay\Api\Metadata\Generated\ObjectSerializer;
 
 /**
  * ProductIdentifier Class Doc Comment
  *
  * @category Class
+ *
  * @description This type defines the supported product identifiers.
- * @package  Zislogic\Ebay\Api\Metadata\Generated
+ *
  * @author   OpenAPI Generator team
+ *
  * @link     https://openapi-generator.tech
- * @implements \ArrayAccess<string, mixed>
+ *
+ * @implements ArrayAccess<string, mixed>
  */
-class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializable
+class ProductIdentifier implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ProductIdentifier';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'ean' => 'string',
         'epid' => 'string',
         'isbn' => 'string',
         'productId' => 'string',
-        'upc' => 'string'
+        'upc' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     *
+     * @phpstan-var array<string, string|null>
+     *
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'ean' => null,
         'epid' => null,
         'isbn' => null,
         'productId' => null,
-        'upc' => null
+        'upc' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var bool[]
+     */
     protected static array $openAPINullables = [
         'ean' => false,
         'epid' => false,
         'isbn' => false,
         'productId' => false,
-        'upc' => false
+        'upc' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var bool[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -122,8 +129,6 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
 
     /**
      * Array of nullable properties
-     *
-     * @return array
      */
     protected static function openAPINullables(): array
     {
@@ -133,7 +138,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Array of nullable field names deliberately set to null
      *
-     * @return boolean[]
+     * @return bool[]
      */
     private function getOpenAPINullablesSetToNull(): array
     {
@@ -143,7 +148,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Setter - Array of nullable field names deliberately set to null
      *
-     * @param boolean[] $openAPINullablesSetToNull
+     * @param  bool[]  $openAPINullablesSetToNull
      */
     private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
     {
@@ -152,9 +157,6 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
 
     /**
      * Checks if a property is nullable
-     *
-     * @param string $property
-     * @return bool
      */
     public static function isNullable(string $property): bool
     {
@@ -163,9 +165,6 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
 
     /**
      * Checks if a nullable property is set to null.
-     *
-     * @param string $property
-     * @return bool
      */
     public function isNullableSetToNull(string $property): bool
     {
@@ -183,7 +182,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         'epid' => 'epid',
         'isbn' => 'isbn',
         'productId' => 'productId',
-        'upc' => 'upc'
+        'upc' => 'upc',
     ];
 
     /**
@@ -196,7 +195,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         'epid' => 'setEpid',
         'isbn' => 'setIsbn',
         'productId' => 'setProductId',
-        'upc' => 'setUpc'
+        'upc' => 'setUpc',
     ];
 
     /**
@@ -209,7 +208,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         'epid' => 'getEpid',
         'isbn' => 'getIsbn',
         'productId' => 'getProductId',
-        'upc' => 'getUpc'
+        'upc' => 'getUpc',
     ];
 
     /**
@@ -253,7 +252,6 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -264,8 +262,8 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Constructor
      *
-     * @param mixed[]|null $data Associated array of property values
-     *                      initializing the model
+     * @param  mixed[]|null  $data  Associated array of property values
+     *                              initializing the model
      */
     public function __construct(?array $data = null)
     {
@@ -277,14 +275,12 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param  mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
         if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
@@ -317,7 +313,6 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets ean
      *
@@ -331,8 +326,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets ean
      *
-     * @param string|null $ean The EAN of the item, if applicable. EAN is the European Article Number, a barcode standard for retail product labeling primarily used outside of North America.
-     *
+     * @param  string|null  $ean  The EAN of the item, if applicable. EAN is the European Article Number, a barcode standard for retail product labeling primarily used outside of North America.
      * @return self
      */
     public function setEan($ean)
@@ -358,8 +352,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets epid
      *
-     * @param string|null $epid The ePID (eBay Product Identifier) of the item, if applicable. ePID is a unique identifier used by eBay to track products in its catalog.<br><br>Use the <a href=\"/api-docs/commerce/catalog/resources/product/methods/getProduct\" target=\"_blank \">getProduct</a> method of the Catalog API to retrieve the ePID of an item.
-     *
+     * @param  string|null  $epid  The ePID (eBay Product Identifier) of the item, if applicable. ePID is a unique identifier used by eBay to track products in its catalog.<br><br>Use the <a href=\"/api-docs/commerce/catalog/resources/product/methods/getProduct\" target=\"_blank \">getProduct</a> method of the Catalog API to retrieve the ePID of an item.
      * @return self
      */
     public function setEpid($epid)
@@ -385,8 +378,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets isbn
      *
-     * @param string|null $isbn The ISBN of the item, if applicable. ISBN is the International Standard Book Number, a unique identifier for books.
-     *
+     * @param  string|null  $isbn  The ISBN of the item, if applicable. ISBN is the International Standard Book Number, a unique identifier for books.
      * @return self
      */
     public function setIsbn($isbn)
@@ -412,8 +404,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets productId
      *
-     * @param string|null $productId The product ID of the item, if applicable. The product ID is a general term for a unique identifier assigned to a product.
-     *
+     * @param  string|null  $productId  The product ID of the item, if applicable. The product ID is a general term for a unique identifier assigned to a product.
      * @return self
      */
     public function setProductId($productId)
@@ -439,8 +430,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets upc
      *
-     * @param string|null $upc The UPC of the item, if applicable. UPC stands for Universal Product Code, a unique identifier for products, primarily in North America.
-     *
+     * @param  string|null  $upc  The UPC of the item, if applicable. UPC stands for Universal Product Code, a unique identifier for products, primarily in North America.
      * @return self
      */
     public function setUpc($upc)
@@ -452,12 +442,11 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return boolean
+     * @param  int|string  $offset  Offset
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -467,8 +456,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets offset.
      *
-     * @param integer|string $offset Offset
-     *
+     * @param  int|string  $offset  Offset
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]
@@ -480,10 +468,8 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets value based on offset.
      *
-     * @param int|null $offset Offset
-     * @param mixed    $value  Value to be set
-     *
-     * @return void
+     * @param  int|null  $offset  Offset
+     * @param  mixed  $value  Value to be set
      */
     public function offsetSet($offset, $value): void
     {
@@ -497,9 +483,7 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Unsets offset.
      *
-     * @param integer|string $offset Offset
-     *
-     * @return void
+     * @param  int|string  $offset  Offset
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -508,15 +492,16 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
 
     /**
      * Serializes the object to a value that can be serialized natively by json_encode().
+     *
      * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
      *
      * @return mixed Returns data which can be serialized by json_encode(), which is a value
-     * of any type other than a resource.
+     *               of any type other than a resource.
      */
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -542,5 +527,3 @@ class ProductIdentifier implements ModelInterface, ArrayAccess, \JsonSerializabl
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-
